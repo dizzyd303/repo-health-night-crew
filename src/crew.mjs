@@ -8,6 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import os from "node:os";
 
 export const MODEL_ID = "nvidia/nemotron-3.5-lightning-30b-a3b";
 export const OMEGA_MODEL = `nvidia:${MODEL_ID}`;
@@ -82,7 +83,7 @@ export function scanDocs(root) {
         issues.push({ id: `marker:${rel}:${idx + 1}`, type: "marker", file: rel, line: idx + 1, message: lineText.trim().slice(0, 120) });
       }
     });
-    for (const match of content.matchAll(/\[[^\]]*\]\(([^)\s]+)\)/g)) {
+    for (const match of content.matchAll(/\]\(([^)\s]+)\)/g)) {
       const target = match[1];
       if (/^(https?:|mailto:|#)/.test(target)) continue;
       const clean = decodeURIComponent(target.split("#")[0]);
@@ -159,7 +160,8 @@ function tirionFix(log, root, issue) {
   }
   const prompt = `Fix only this broken relative link: ${issue.target} in ${issue.file}. Either correct the link to an existing file or create the missing target page with a one-line heading. Do not edit any other file. Reply with a one-sentence summary.`;
   log.line(`fixer: handing ${issue.id} to Tirion`);
-  const run = spawnSync("tirion", [
+  const tirionBin = process.env.TIRION_BIN || path.join(os.homedir(), ".local", "bin", "tirion");
+  const run = spawnSync(tirionBin, [
     "--build-provider-profile", "openai_compatible",
     "--build-base-model", MODEL_ID,
     "--mode", "build", "--access", "workspace",

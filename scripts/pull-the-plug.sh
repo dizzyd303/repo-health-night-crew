@@ -5,7 +5,7 @@ set -u
 cd "$(dirname "$0")/.."
 export PATH="$HOME/tools/node-22.24.0/bin:$HOME/.local/bin:$PATH"
 set -a
-[ -f "$HOME/.config/repo-health-night-crew/env" ] && . "$HOME/.config/repo-health-night-crew/env"
+[[ -f "$HOME/.config/repo-health-night-crew/env" ]] && . "$HOME/.config/repo-health-night-crew/env"
 set +a
 RUN_ID="pullplug-$(date +%Y%m%d-%H%M%S)"
 echo "== start run $RUN_ID =="
