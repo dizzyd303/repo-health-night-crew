@@ -1,0 +1,15 @@
+schema_version = 1
+
+[roles]
+build = "nvidia-lightning"
+
+[model_profiles.nvidia-lightning]
+provider_profile = "nvidia-custom"
+base_model = "nvidia/nemotron-3.5-lightning-30b-a3b"
+
+[provider_profiles.nvidia-custom]
+service = "openai_compatible"
+base_url = "https://integrate.api.nvidia.com/v1"
+default_build_base_model = "nvidia/nemotron-3.5-lightning-30b-a3b"
+default_utility_base_model = "nvidia/nemotron-3.5-lightning-30b-a3b"
+authentication = { primary = { source = "environment", name = "NVIDIA_API_KEY" } }

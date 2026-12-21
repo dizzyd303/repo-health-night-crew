@@ -1,0 +1,26 @@
+{
+  "author": "Daniel Young, D. Young & Co.",
+  "description": "Night Shift hackathon: Omega agent crew that checks repo health overnight, hands safe fixes to Tirion, and merges nothing until SonarQube passes.",
+  "keywords": [
+    "omega",
+    "tirion",
+    "sonarqube",
+    "night-shift"
+  ],
+  "license": "MIT",
+  "main": "src/crew.mjs",
+  "name": "repo-health-night-crew",
+  "scripts": {
+    "night": "node src/crew.mjs --duration-minutes 360 --cycle-minutes 20",
+    "report": "node src/crew.mjs --report-only",
+    "smoke": "node scripts/smoke-omega.mjs",
+    "test": "node --test test/crew.test.mjs"
+  },
+  "type": "module",
+  "version": "1.0.0",
+  "dependencies": {
+    "@future-agi/omega-core": "^1.9.0",
+    "@future-agi/omega-memory": "^1.9.0",
+    "@future-agi/omega-sdk": "^1.9.0"
+  }
+}

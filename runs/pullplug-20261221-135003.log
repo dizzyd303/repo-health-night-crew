@@ -1,0 +1,31 @@
+2026-12-21T19:50:03.588Z start: run pullplug-20261221-135003 duration 4min cycle 1min model nvidia/nemotron-3.5-lightning-30b-a3b
+2026-12-21T19:50:03.590Z cycle 1: scanner starting
+2026-12-21T19:50:04.199Z cycle 1: scanner found 2 doc findings; sonar gate NONE; open sonar issues 0
+2026-12-21T19:50:04.199Z cycle 1: finding marker:fixture/docs.md:7 TODO write the setup steps.
+2026-12-21T19:50:04.199Z cycle 1: finding brokenLink:fixture/docs.md:./missing-page.md Broken relative link ./missing-page.md in fixture/docs.md
+2026-12-21T19:50:12.250Z scanner-model: Found a TODO and broken doc link, Sonar gate clean with zero open issues.
+2026-12-21T19:50:12.251Z fixer: ENABLE_TIRION_FIX not set to 1, fix held for human
+2026-12-21T19:50:12.251Z cycle 1: fixer no verified fix for brokenLink:fixture/docs.md:./missing-page.md (fixer disabled)
+2026-12-21T19:50:12.340Z gatekeeper: tests passed
+2026-12-21T19:50:12.873Z cycle 1: gatekeeper merge BLOCKED (tests pass, sonar gate NONE)
+2026-12-21T19:50:12.874Z wait: 51s until next cycle (waiting, not work)
+2026-12-21T19:50:48.602Z resume: run pullplug-20261221-135003 restart 1, completed steps kept: 4
+2026-12-21T19:50:48.604Z cycle 2: scanner starting
+2026-12-21T19:50:49.216Z cycle 2: scanner found 2 doc findings; sonar gate NONE; open sonar issues 0
+2026-12-21T19:50:49.216Z cycle 2: finding marker:fixture/docs.md:7 TODO write the setup steps.
+2026-12-21T19:50:49.216Z cycle 2: finding brokenLink:fixture/docs.md:./missing-page.md Broken relative link ./missing-page.md in fixture/docs.md
+2026-12-21T19:50:59.829Z scanner-model: Pending docs tasks and broken links, no Sonar gate blocking.
+2026-12-21T19:50:59.829Z cycle 2: fixer no new safe fix to attempt
+2026-12-21T19:50:59.921Z gatekeeper: tests passed
+2026-12-21T19:51:00.508Z cycle 2: gatekeeper merge BLOCKED (tests pass, sonar gate NONE)
+2026-12-21T19:51:00.509Z wait: 48s until next cycle (waiting, not work)
+2026-12-21T19:51:48.622Z cycle 3: scanner starting
+2026-12-21T19:51:49.248Z cycle 3: scanner found 2 doc findings; sonar gate NONE; open sonar issues 0
+2026-12-21T19:51:49.248Z cycle 3: finding marker:fixture/docs.md:7 TODO write the setup steps.
+2026-12-21T19:51:49.248Z cycle 3: finding brokenLink:fixture/docs.md:./missing-page.md Broken relative link ./missing-page.md in fixture/docs.md
+2026-12-21T19:51:56.049Z scanner-model: Minor documentation gaps—a TODO and broken link—that don't block the Sonar gate.
+2026-12-21T19:51:56.049Z cycle 3: fixer no new safe fix to attempt
+2026-12-21T19:51:56.143Z gatekeeper: tests passed
+2026-12-21T19:51:56.890Z cycle 3: gatekeeper merge BLOCKED (tests pass, sonar gate NONE)
+2026-12-21T19:51:56.890Z wait: 52s until next cycle (waiting, not work)
+2026-12-21T19:52:48.652Z finish: run pullplug-20261221-135003 cycles 3 report reports/morning-report.md

@@ -1,0 +1,21 @@
+2026-12-21T19:44:46.887Z start: run proof-1 duration 2min cycle 1min model nvidia/nemotron-3.5-lightning-30b-a3b
+2026-12-21T19:44:46.888Z cycle 1: scanner starting
+2026-12-21T19:44:47.735Z cycle 1: scanner found 2 doc findings; sonar gate UNAVAILABLE (Sonar HTTP 401); open sonar issues unknown
+2026-12-21T19:44:47.735Z cycle 1: finding marker:fixture/docs.md:7 TODO write the setup steps.
+2026-12-21T19:44:47.735Z cycle 1: finding brokenLink:fixture/docs.md:./missing-page.md Broken relative link ./missing-page.md in fixture/docs.md
+2026-12-21T19:44:55.424Z scanner-model: Minor repo docs: TODO setup steps and broken relative link.
+2026-12-21T19:44:55.425Z fixer: handing brokenLink:fixture/docs.md:./missing-page.md to Tirion
+2026-12-21T19:45:04.167Z fixer: tirion exit 0 tool: write_file, /home/spyda573/repo-health-night-crew/fixture/missing-page.md | tool: shell, echo "Created missing-page.md" | tirion: completed in 8s, 5 tool calls, 3 files, nvidia/nemotron-3.5-lightning-30b-a3b, 61,813 input and 572 output tokens, session sess_5d06da0358339782
+2026-12-21T19:45:04.168Z cycle 1: fixer verified fix for brokenLink:fixture/docs.md:./missing-page.md (link resolved after Tirion)
+2026-12-21T19:45:04.254Z gatekeeper: tests passed
+2026-12-21T19:45:05.056Z cycle 1: gatekeeper merge BLOCKED (tests pass, sonar gate UNAVAILABLE)
+2026-12-21T19:45:05.057Z wait: 42s until next cycle (waiting, not work)
+2026-12-21T19:45:46.926Z cycle 2: scanner starting
+2026-12-21T19:45:47.853Z cycle 2: scanner found 1 doc findings; sonar gate UNAVAILABLE (Sonar HTTP 401); open sonar issues unknown
+2026-12-21T19:45:47.853Z cycle 2: finding marker:fixture/docs.md:7 TODO write the setup steps.
+2026-12-21T19:45:54.470Z scanner-model: Repo health: pending setup task, Sonar unavailable, no open issues.
+2026-12-21T19:45:54.471Z cycle 2: fixer no new safe fix to attempt
+2026-12-21T19:45:54.659Z gatekeeper: tests passed
+2026-12-21T19:45:55.448Z cycle 2: gatekeeper merge BLOCKED (tests pass, sonar gate UNAVAILABLE)
+2026-12-21T19:45:55.452Z wait: 51s until next cycle (waiting, not work)
+2026-12-21T19:46:46.935Z finish: run proof-1 cycles 2 report reports/morning-report.md
