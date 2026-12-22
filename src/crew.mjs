@@ -161,14 +161,16 @@ async function omegaClassify(log, issues, sonar) {
 
 // Fixer seat: hand one safe docs/link fix to Tirion headless, then verify by
 // rescanning. Never edits source logic, never pushes.
-function tirionFix(log, root, issue) {
+export function tirionFix(log, root, issue) {
   if (process.env.ENABLE_TIRION_FIX !== "1") {
     log.line("fixer: ENABLE_TIRION_FIX not set to 1, fix held for human");
     return { attempted: false, fixed: false, reason: "fixer disabled" };
   }
+  const gitBin = process.env.GIT_BIN || (fs.existsSync("/usr/bin/git") ? "/usr/bin/git" : "git");
   const gitStatus = () => {
-    const r = spawnSync("/usr/bin/git", ["status", "--porcelain"], { cwd: root, encoding: "utf8", timeout: 30000 });
-    return new Set(String(r.stdout || "").split("\n").filter(Boolean).map((l) => l.slice(3).trim()));
+    const r = spawnSync(gitBin, ["status", "--porcelain", "-uall"], { cwd: root, encoding: "utf8", timeout: 30000 });
+    if (r.error || r.status !== 0) return null;
+    return new Map(String(r.stdout || "").split("\n").filter(Boolean).map((l) => [l.slice(3).trim(), l.slice(0, 2)]));
   };
   const before = gitStatus();
   const prompt = `Fix only this broken relative link: ${issue.target} in ${issue.file}. Either correct the link to an existing file or create the missing target page with a one-line heading. Do not edit any other file. Reply with a one-sentence summary.`;
@@ -186,12 +188,23 @@ function tirionFix(log, root, issue) {
   });
   const tail = `${run.stdout || ""}\n${run.stderr || ""}`.trim().split("\n").slice(-3).join(" | ");
   log.line(`fixer: tirion exit ${run.status} ${tail.slice(0, 300)}`);
-  const touched = [...gitStatus()].filter((f) => !before.has(f));
+  const after = gitStatus();
+  if (!before || !after) {
+    log.line("fixer: allowlist check failed, git status unavailable, fix rejected fail-closed");
+    return { attempted: true, fixed: false, violation: true, reason: "allowlist check failed, git status unavailable" };
+  }
+  const touched = [...after.keys()].filter((f) => !before.has(f));
   const outside = touched.filter((f) => !(f.startsWith("fixture/") && f.endsWith(".md")));
-  if (outside.length) log.line(`fixer: Tirion touched files outside fixture allowlist: ${outside.join(", ")}`);
+  if (outside.length) {
+    log.line(`fixer: Tirion touched files outside fixture allowlist, reverting: ${outside.join(", ")}`);
+    for (const f of outside) {
+      if (after.get(f) === "??") fs.rmSync(path.join(root, f), { force: true });
+      else spawnSync(gitBin, ["checkout", "--", f], { cwd: root, encoding: "utf8", timeout: 30000 });
+    }
+  }
   const stillBroken = scanDocs(root).some((i) => i.id === issue.id);
   const fixed = !stillBroken && outside.length === 0;
-  return { attempted: true, fixed, reason: outside.length ? `touched outside fixture allowlist: ${outside.join(", ")}` : stillBroken ? "link still broken after Tirion" : "link resolved after Tirion" };
+  return { attempted: true, fixed, violation: outside.length > 0, reason: outside.length ? `touched outside fixture allowlist, reverted: ${outside.join(", ")}` : stillBroken ? "link still broken after Tirion" : "link resolved after Tirion" };
 }
 
 function runTests(log, root) {
@@ -276,9 +289,11 @@ export async function nightRun(args, root = ROOT) {
     saveCheckpoint(root, state);
 
     const attempts = (id) => state.fixes.filter((f) => f.issueId === id && f.attempted).length;
+    let allowlistViolation = false;
     const fixable = issues.find((i) => i.type === "brokenLink" && i.file.startsWith("fixture/") && attempts(i.id) < 2);
     if (fixable) {
       const result = tirionFix(log, root, fixable);
+      allowlistViolation = Boolean(result.violation);
       if (result.attempted) state.fixes.push({ issueId: fixable.id, at: stamp(), ...result });
       log.line(`cycle ${cycle}: fixer ${result.fixed ? "verified fix" : "no verified fix"} for ${fixable.id} (${result.reason})`);
     } else {
@@ -289,8 +304,8 @@ export async function nightRun(args, root = ROOT) {
 
     const testsPassed = runTests(log, root);
     const sonarAfter = await sonarStatus();
-    const mergeAllowed = testsPassed && sonarAfter.gate === "OK";
-    log.line(`cycle ${cycle}: gatekeeper merge ${mergeAllowed ? "ALLOWED, human merges" : "BLOCKED"} (tests ${testsPassed ? "pass" : "fail"}, sonar gate ${sonarAfter.gate})`);
+    const mergeAllowed = testsPassed && sonarAfter.gate === "OK" && !allowlistViolation;
+    log.line(`cycle ${cycle}: gatekeeper merge ${mergeAllowed ? "ALLOWED, human merges" : "BLOCKED"} (tests ${testsPassed ? "pass" : "fail"}, sonar gate ${sonarAfter.gate}${allowlistViolation ? ", allowlist violation" : ""})`);
     const remaining = scanDocs(root);
     state.cycles.push({
       cycle, at: stamp(), findings: issues.length,

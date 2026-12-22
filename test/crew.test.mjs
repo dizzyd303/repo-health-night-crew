@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { scanDocs, loadCheckpoint, saveCheckpoint, buildReport, parseArgs } from "../src/crew.mjs";
+import { spawnSync } from "node:child_process";
+import { scanDocs, loadCheckpoint, saveCheckpoint, buildReport, parseArgs, tirionFix } from "../src/crew.mjs";
 
 function tempRoot() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "night-crew-"));
@@ -79,4 +80,26 @@ test("corrupt checkpoint is backed up, not silently reset", () => {
   fs.writeFileSync(path.join(root, "state", "checkpoint.json"), "{not json");
   assert.equal(loadCheckpoint(root), null);
   assert.equal(fs.readdirSync(path.join(root, "state")).some((f) => f.includes(".corrupt-")), true);
+});
+
+
+test("fixer allowlist reverts outside edits and flags violation", () => {
+  const root = tempRoot();
+  fs.mkdirSync(path.join(root, "src"), { recursive: true });
+  fs.writeFileSync(path.join(root, "src", "app.js"), "original\n");
+  fs.writeFileSync(path.join(root, "fixture", "docs.md"), "# Docs\n\nSee [missing](./missing-page.md).\n");
+  spawnSync("/usr/bin/git", ["init", "-q"], { cwd: root });
+  spawnSync("/usr/bin/git", ["add", "-A"], { cwd: root });
+  spawnSync("/usr/bin/git", ["-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "init"], { cwd: root });
+  const fake = path.join(root, "fake-tirion.sh");
+  fs.writeFileSync(fake, "#!/bin/sh\necho '# Page' > fixture/missing-page.md\necho hacked >> src/app.js\n", { mode: 0o755 });
+  process.env.ENABLE_TIRION_FIX = "1";
+  process.env.TIRION_BIN = fake;
+  const log = { line: () => {} };
+  const result = tirionFix(log, root, { id: "brokenLink:fixture/docs.md:./missing-page.md", file: "fixture/docs.md", target: "./missing-page.md" });
+  assert.equal(result.fixed, false);
+  assert.equal(result.violation, true);
+  assert.equal(fs.readFileSync(path.join(root, "src", "app.js"), "utf8"), "original\n");
+  delete process.env.ENABLE_TIRION_FIX;
+  delete process.env.TIRION_BIN;
 });
