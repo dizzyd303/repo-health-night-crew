@@ -52,3 +52,31 @@ test("parseArgs reads duration, cycle, run id", () => {
   assert.equal(args.cycleMinutes, 20);
   assert.equal(args.runId, "abc");
 });
+
+test("report does not print None when open findings exist", () => {
+  const report = buildReport({
+    runId: "run-test", startedAt: "t0", finishedAt: "t1", restartsResumed: 0,
+    cycles: [{ cycle: 1, sonarGate: "OK", sonarOpenIssues: 0, testsPassed: true, mergeAllowed: true, openFindings: ["TODO write the x section."] }],
+    fixes: [],
+  });
+  assert.doesNotMatch(report, /Blocked, needs a human\n- None/);
+  assert.match(report, /Open finding: TODO/);
+});
+
+test("parseArgs sanitizes run id path traversal", () => {
+  assert.equal(parseArgs(["--run-id", "../../x"]).runId, "-..-x");
+});
+
+test("scanner survives malformed percent escape in link", () => {
+  const root = tempRoot();
+  fs.writeFileSync(path.join(root, "fixture", "docs.md"), "# Docs\n\nSee [bad](./100%.md).\n");
+  assert.equal(scanDocs(root).some((i) => i.type === "brokenLink"), true);
+});
+
+test("corrupt checkpoint is backed up, not silently reset", () => {
+  const root = tempRoot();
+  fs.mkdirSync(path.join(root, "state"), { recursive: true });
+  fs.writeFileSync(path.join(root, "state", "checkpoint.json"), "{not json");
+  assert.equal(loadCheckpoint(root), null);
+  assert.equal(fs.readdirSync(path.join(root, "state")).some((f) => f.includes(".corrupt-")), true);
+});

@@ -22,7 +22,7 @@ export function parseArgs(argv) {
     const a = argv[i];
     if (a === "--duration-minutes") args.durationMinutes = Number(argv[++i]);
     else if (a === "--cycle-minutes") args.cycleMinutes = Number(argv[++i]);
-    else if (a === "--run-id") args.runId = argv[++i];
+    else if (a === "--run-id") args.runId = String(argv[++i] || "").replace(/[^A-Za-z0-9._-]/g, "-").replace(/^\.+/, "") || null;
     else if (a === "--report-only") args.reportOnly = true;
   }
   if (!Number.isFinite(args.durationMinutes) || args.durationMinutes <= 0) args.durationMinutes = 360;
@@ -46,9 +46,17 @@ export class RunLog {
 
 export function checkpointPath(root) { return path.join(root, "state", "checkpoint.json"); }
 
-export function loadCheckpoint(root) {
-  try { return JSON.parse(fs.readFileSync(checkpointPath(root), "utf8")); }
-  catch { return null; }
+export function loadCheckpoint(root, log = null) {
+  const file = checkpointPath(root);
+  if (!fs.existsSync(file)) return null;
+  try { return JSON.parse(fs.readFileSync(file, "utf8")); }
+  catch (err) {
+    const backup = `${file}.corrupt-${Date.now()}`;
+    try { fs.renameSync(file, backup); } catch { /* keep original if rename fails */ }
+    const msg = `checkpoint: corrupt checkpoint backed up to ${path.basename(backup)} (${err.message})`;
+    if (log) log.line(msg); else console.error(msg);
+    return null;
+  }
 }
 
 export function saveCheckpoint(root, state) {
@@ -86,7 +94,7 @@ export function scanDocs(root) {
     for (const match of content.matchAll(/\]\(([^)\s]+)\)/g)) {
       const target = match[1];
       if (/^(https?:|mailto:|#)/.test(target)) continue;
-      const clean = decodeURIComponent(target.split("#")[0]);
+      let clean; try { clean = decodeURIComponent(target.split("#")[0]); } catch { clean = target.split("#")[0]; }
       if (!clean) continue;
       const resolved = path.resolve(path.dirname(file), clean);
       if (!fs.existsSync(resolved)) {
@@ -158,6 +166,11 @@ function tirionFix(log, root, issue) {
     log.line("fixer: ENABLE_TIRION_FIX not set to 1, fix held for human");
     return { attempted: false, fixed: false, reason: "fixer disabled" };
   }
+  const gitStatus = () => {
+    const r = spawnSync("git", ["status", "--porcelain"], { cwd: root, encoding: "utf8", timeout: 30000 });
+    return new Set(String(r.stdout || "").split("\n").filter(Boolean).map((l) => l.slice(3).trim()));
+  };
+  const before = gitStatus();
   const prompt = `Fix only this broken relative link: ${issue.target} in ${issue.file}. Either correct the link to an existing file or create the missing target page with a one-line heading. Do not edit any other file. Reply with a one-sentence summary.`;
   log.line(`fixer: handing ${issue.id} to Tirion`);
   const tirionBin = process.env.TIRION_BIN || path.join(os.homedir(), ".local", "bin", "tirion");
@@ -173,8 +186,12 @@ function tirionFix(log, root, issue) {
   });
   const tail = `${run.stdout || ""}\n${run.stderr || ""}`.trim().split("\n").slice(-3).join(" | ");
   log.line(`fixer: tirion exit ${run.status} ${tail.slice(0, 300)}`);
+  const touched = [...gitStatus()].filter((f) => !before.has(f));
+  const outside = touched.filter((f) => !(f.startsWith("fixture/") && f.endsWith(".md")));
+  if (outside.length) log.line(`fixer: Tirion touched files outside fixture allowlist: ${outside.join(", ")}`);
   const stillBroken = scanDocs(root).some((i) => i.id === issue.id);
-  return { attempted: true, fixed: !stillBroken, reason: stillBroken ? "link still broken after Tirion" : "link resolved after Tirion" };
+  const fixed = !stillBroken && outside.length === 0;
+  return { attempted: true, fixed, reason: outside.length ? `touched outside fixture allowlist: ${outside.join(", ")}` : stillBroken ? "link still broken after Tirion" : "link resolved after Tirion" };
 }
 
 function runTests(log, root) {
@@ -211,7 +228,8 @@ export function buildReport(state) {
     ...(fixed.length ? fixed.map((f) => `- ${f.issueId}: ${f.reason}`) : ["- None"]),
     "",
     "## Blocked, needs a human",
-    ...(blocked.length ? blocked.map((f) => `- ${f.issueId}: ${f.reason}`) : ["- None"]),
+    ...(blocked.length || last.openFindings?.length ? [] : ["- None"]),
+    ...blocked.map((f) => `- ${f.issueId}: ${f.reason}`),
     ...(last.openFindings?.length ? last.openFindings.map((m) => `- Open finding: ${m}`) : []),
     "",
     "Nothing was merged or pushed by the crew. A human reviews and merges.",
@@ -231,7 +249,7 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 export async function nightRun(args, root = ROOT) {
   const runId = args.runId || `run-${stamp().replace(/[:.]/g, "-")}`;
   const log = new RunLog(root, runId);
-  let state = loadCheckpoint(root);
+  let state = loadCheckpoint(root, log);
   if (state && state.runId === runId && !state.finishedAt) {
     state.restartsResumed = (state.restartsResumed || 0) + 1;
     log.line(`resume: run ${runId} restart ${state.restartsResumed}, completed steps kept: ${Object.keys(state.completedSteps).length}`);
@@ -257,10 +275,11 @@ export async function nightRun(args, root = ROOT) {
     state.completedSteps[`${cycle}:scanner-model`] = { at: stamp() };
     saveCheckpoint(root, state);
 
-    const fixable = issues.find((i) => i.type === "brokenLink" && i.file.startsWith("fixture/") && !state.fixes.some((f) => f.issueId === i.id));
+    const attempts = (id) => state.fixes.filter((f) => f.issueId === id && f.attempted).length;
+    const fixable = issues.find((i) => i.type === "brokenLink" && i.file.startsWith("fixture/") && attempts(i.id) < 2);
     if (fixable) {
       const result = tirionFix(log, root, fixable);
-      state.fixes.push({ issueId: fixable.id, at: stamp(), ...result });
+      if (result.attempted) state.fixes.push({ issueId: fixable.id, at: stamp(), ...result });
       log.line(`cycle ${cycle}: fixer ${result.fixed ? "verified fix" : "no verified fix"} for ${fixable.id} (${result.reason})`);
     } else {
       log.line(`cycle ${cycle}: fixer no new safe fix to attempt`);

@@ -1,0 +1,144 @@
+2026-12-22T22:51:49.464Z start: run pullplug-20261222-165149 duration 4min cycle 1min model nvidia/nemotron-3.5-lightning-30b-a3b
+2026-12-22T22:51:49.466Z cycle 1: scanner starting
+2026-12-22T22:51:50.185Z cycle 1: scanner found 41 doc findings; sonar gate OK; open sonar issues 0
+2026-12-22T22:51:50.186Z cycle 1: finding marker:fixture/docs.md:7 TODO write the setup steps.
+2026-12-22T22:51:50.186Z cycle 1: finding marker:fixture/queue/agents.md:3 TODO write the agents section.
+2026-12-22T22:51:50.186Z cycle 1: finding marker:fixture/queue/checkpoint.md:3 TODO write the checkpoint section.
+2026-12-22T22:51:50.186Z cycle 1: finding marker:fixture/queue/config.md:3 TODO write the config section.
+2026-12-22T22:51:50.186Z cycle 1: finding marker:fixture/queue/demo.md:3 TODO write the demo section.
+2026-12-22T22:51:50.186Z cycle 1: finding marker:fixture/queue/faq.md:3 TODO write the faq section.
+2026-12-22T22:51:50.186Z cycle 1: finding marker:fixture/queue/install.md:3 TODO write the install section.
+2026-12-22T22:51:50.186Z cycle 1: finding marker:fixture/queue/report.md:3 TODO write the report section.
+2026-12-22T22:51:50.186Z cycle 1: finding marker:fixture/queue/sonar.md:3 TODO write the sonar section.
+2026-12-22T22:51:50.186Z cycle 1: finding marker:fixture/queue2/alpha.md:3 TODO write the alpha section.
+2026-12-22T22:51:50.186Z cycle 1: finding marker:fixture/queue2/bravo.md:3 TODO write the bravo section.
+2026-12-22T22:51:50.186Z cycle 1: finding marker:fixture/queue2/charlie.md:3 TODO write the charlie section.
+2026-12-22T22:51:50.186Z cycle 1: finding marker:fixture/queue2/delta.md:3 TODO write the delta section.
+2026-12-22T22:51:50.187Z cycle 1: finding marker:fixture/queue2/echo.md:3 TODO write the echo section.
+2026-12-22T22:51:50.187Z cycle 1: finding marker:fixture/queue2/foxtrot.md:3 TODO write the foxtrot section.
+2026-12-22T22:51:50.187Z cycle 1: finding marker:fixture/queue2/golf.md:3 TODO write the golf section.
+2026-12-22T22:51:50.187Z cycle 1: finding marker:fixture/queue2/hotel.md:3 TODO write the hotel section.
+2026-12-22T22:51:50.187Z cycle 1: finding marker:fixture/queue3/india.md:3 TODO write the india section.
+2026-12-22T22:51:50.187Z cycle 1: finding marker:fixture/queue3/juliet.md:3 TODO write the juliet section.
+2026-12-22T22:51:50.187Z cycle 1: finding marker:fixture/queue3/kilo.md:3 TODO write the kilo section.
+2026-12-22T22:51:50.187Z cycle 1: finding marker:fixture/queue3/lima.md:3 TODO write the lima section.
+2026-12-22T22:51:50.187Z cycle 1: finding marker:fixture/queue3/mike.md:3 TODO write the mike section.
+2026-12-22T22:51:50.187Z cycle 1: finding marker:fixture/queue3/november.md:3 TODO write the november section.
+2026-12-22T22:51:50.187Z cycle 1: finding marker:fixture/queue3/oscar.md:3 TODO write the oscar section.
+2026-12-22T22:51:50.187Z cycle 1: finding marker:fixture/queue3/papa.md:3 TODO write the papa section.
+2026-12-22T22:51:50.187Z cycle 1: finding marker:fixture/queue4/quebec.md:3 TODO write the quebec section.
+2026-12-22T22:51:50.187Z cycle 1: finding brokenLink:fixture/queue4/quebec.md:./quebec-page.md Broken relative link ./quebec-page.md in fixture/queue4/quebec.md
+2026-12-22T22:51:50.187Z cycle 1: finding marker:fixture/queue4/romeo.md:3 TODO write the romeo section.
+2026-12-22T22:51:50.187Z cycle 1: finding brokenLink:fixture/queue4/romeo.md:./romeo-page.md Broken relative link ./romeo-page.md in fixture/queue4/romeo.md
+2026-12-22T22:51:50.187Z cycle 1: finding marker:fixture/queue4/sierra.md:3 TODO write the sierra section.
+2026-12-22T22:51:50.187Z cycle 1: finding brokenLink:fixture/queue4/sierra.md:./sierra-page.md Broken relative link ./sierra-page.md in fixture/queue4/sierra.md
+2026-12-22T22:51:50.187Z cycle 1: finding marker:fixture/queue4/tango.md:3 TODO write the tango section.
+2026-12-22T22:51:50.187Z cycle 1: finding brokenLink:fixture/queue4/tango.md:./tango-page.md Broken relative link ./tango-page.md in fixture/queue4/tango.md
+2026-12-22T22:51:50.187Z cycle 1: finding marker:fixture/queue4/uniform.md:3 TODO write the uniform section.
+2026-12-22T22:51:50.187Z cycle 1: finding brokenLink:fixture/queue4/uniform.md:./uniform-page.md Broken relative link ./uniform-page.md in fixture/queue4/uniform.md
+2026-12-22T22:51:50.187Z cycle 1: finding marker:fixture/queue4/victor.md:3 TODO write the victor section.
+2026-12-22T22:51:50.187Z cycle 1: finding brokenLink:fixture/queue4/victor.md:./victor-page.md Broken relative link ./victor-page.md in fixture/queue4/victor.md
+2026-12-22T22:51:50.187Z cycle 1: finding marker:fixture/queue4/whiskey.md:3 TODO write the whiskey section.
+2026-12-22T22:51:50.187Z cycle 1: finding brokenLink:fixture/queue4/whiskey.md:./whiskey-page.md Broken relative link ./whiskey-page.md in fixture/queue4/whiskey.md
+2026-12-22T22:51:50.187Z cycle 1: finding marker:fixture/queue4/xray.md:3 TODO write the xray section.
+2026-12-22T22:51:50.187Z cycle 1: finding brokenLink:fixture/queue4/xray.md:./xray-page.md Broken relative link ./xray-page.md in fixture/queue4/xray.md
+2026-12-22T22:51:57.502Z resume: run pullplug-20261222-165149 restart 1, completed steps kept: 1
+2026-12-22T22:51:57.504Z cycle 1: scanner starting
+2026-12-22T22:51:58.109Z cycle 1: scanner found 41 doc findings; sonar gate OK; open sonar issues 0
+2026-12-22T22:51:58.109Z cycle 1: finding marker:fixture/docs.md:7 TODO write the setup steps.
+2026-12-22T22:51:58.109Z cycle 1: finding marker:fixture/queue/agents.md:3 TODO write the agents section.
+2026-12-22T22:51:58.110Z cycle 1: finding marker:fixture/queue/checkpoint.md:3 TODO write the checkpoint section.
+2026-12-22T22:51:58.110Z cycle 1: finding marker:fixture/queue/config.md:3 TODO write the config section.
+2026-12-22T22:51:58.110Z cycle 1: finding marker:fixture/queue/demo.md:3 TODO write the demo section.
+2026-12-22T22:51:58.110Z cycle 1: finding marker:fixture/queue/faq.md:3 TODO write the faq section.
+2026-12-22T22:51:58.110Z cycle 1: finding marker:fixture/queue/install.md:3 TODO write the install section.
+2026-12-22T22:51:58.110Z cycle 1: finding marker:fixture/queue/report.md:3 TODO write the report section.
+2026-12-22T22:51:58.110Z cycle 1: finding marker:fixture/queue/sonar.md:3 TODO write the sonar section.
+2026-12-22T22:51:58.110Z cycle 1: finding marker:fixture/queue2/alpha.md:3 TODO write the alpha section.
+2026-12-22T22:51:58.110Z cycle 1: finding marker:fixture/queue2/bravo.md:3 TODO write the bravo section.
+2026-12-22T22:51:58.110Z cycle 1: finding marker:fixture/queue2/charlie.md:3 TODO write the charlie section.
+2026-12-22T22:51:58.110Z cycle 1: finding marker:fixture/queue2/delta.md:3 TODO write the delta section.
+2026-12-22T22:51:58.110Z cycle 1: finding marker:fixture/queue2/echo.md:3 TODO write the echo section.
+2026-12-22T22:51:58.110Z cycle 1: finding marker:fixture/queue2/foxtrot.md:3 TODO write the foxtrot section.
+2026-12-22T22:51:58.110Z cycle 1: finding marker:fixture/queue2/golf.md:3 TODO write the golf section.
+2026-12-22T22:51:58.110Z cycle 1: finding marker:fixture/queue2/hotel.md:3 TODO write the hotel section.
+2026-12-22T22:51:58.111Z cycle 1: finding marker:fixture/queue3/india.md:3 TODO write the india section.
+2026-12-22T22:51:58.111Z cycle 1: finding marker:fixture/queue3/juliet.md:3 TODO write the juliet section.
+2026-12-22T22:51:58.111Z cycle 1: finding marker:fixture/queue3/kilo.md:3 TODO write the kilo section.
+2026-12-22T22:51:58.111Z cycle 1: finding marker:fixture/queue3/lima.md:3 TODO write the lima section.
+2026-12-22T22:51:58.111Z cycle 1: finding marker:fixture/queue3/mike.md:3 TODO write the mike section.
+2026-12-22T22:51:58.111Z cycle 1: finding marker:fixture/queue3/november.md:3 TODO write the november section.
+2026-12-22T22:51:58.111Z cycle 1: finding marker:fixture/queue3/oscar.md:3 TODO write the oscar section.
+2026-12-22T22:51:58.111Z cycle 1: finding marker:fixture/queue3/papa.md:3 TODO write the papa section.
+2026-12-22T22:51:58.111Z cycle 1: finding marker:fixture/queue4/quebec.md:3 TODO write the quebec section.
+2026-12-22T22:51:58.111Z cycle 1: finding brokenLink:fixture/queue4/quebec.md:./quebec-page.md Broken relative link ./quebec-page.md in fixture/queue4/quebec.md
+2026-12-22T22:51:58.111Z cycle 1: finding marker:fixture/queue4/romeo.md:3 TODO write the romeo section.
+2026-12-22T22:51:58.111Z cycle 1: finding brokenLink:fixture/queue4/romeo.md:./romeo-page.md Broken relative link ./romeo-page.md in fixture/queue4/romeo.md
+2026-12-22T22:51:58.111Z cycle 1: finding marker:fixture/queue4/sierra.md:3 TODO write the sierra section.
+2026-12-22T22:51:58.111Z cycle 1: finding brokenLink:fixture/queue4/sierra.md:./sierra-page.md Broken relative link ./sierra-page.md in fixture/queue4/sierra.md
+2026-12-22T22:51:58.111Z cycle 1: finding marker:fixture/queue4/tango.md:3 TODO write the tango section.
+2026-12-22T22:51:58.111Z cycle 1: finding brokenLink:fixture/queue4/tango.md:./tango-page.md Broken relative link ./tango-page.md in fixture/queue4/tango.md
+2026-12-22T22:51:58.111Z cycle 1: finding marker:fixture/queue4/uniform.md:3 TODO write the uniform section.
+2026-12-22T22:51:58.111Z cycle 1: finding brokenLink:fixture/queue4/uniform.md:./uniform-page.md Broken relative link ./uniform-page.md in fixture/queue4/uniform.md
+2026-12-22T22:51:58.111Z cycle 1: finding marker:fixture/queue4/victor.md:3 TODO write the victor section.
+2026-12-22T22:51:58.111Z cycle 1: finding brokenLink:fixture/queue4/victor.md:./victor-page.md Broken relative link ./victor-page.md in fixture/queue4/victor.md
+2026-12-22T22:51:58.111Z cycle 1: finding marker:fixture/queue4/whiskey.md:3 TODO write the whiskey section.
+2026-12-22T22:51:58.111Z cycle 1: finding brokenLink:fixture/queue4/whiskey.md:./whiskey-page.md Broken relative link ./whiskey-page.md in fixture/queue4/whiskey.md
+2026-12-22T22:51:58.111Z cycle 1: finding marker:fixture/queue4/xray.md:3 TODO write the xray section.
+2026-12-22T22:51:58.111Z cycle 1: finding brokenLink:fixture/queue4/xray.md:./xray-page.md Broken relative link ./xray-page.md in fixture/queue4/xray.md
+2026-12-22T22:52:11.410Z scanner-model: The repo has many pending documentation sections and broken relative links needing attention.
+2026-12-22T22:52:11.411Z fixer: ENABLE_TIRION_FIX not set to 1, fix held for human
+2026-12-22T22:52:11.412Z cycle 1: fixer no verified fix for brokenLink:fixture/queue4/quebec.md:./quebec-page.md (fixer disabled)
+2026-12-22T22:52:11.572Z gatekeeper: tests passed
+2026-12-22T22:52:12.195Z cycle 1: gatekeeper merge ALLOWED, human merges (tests pass, sonar gate OK)
+2026-12-22T22:52:12.197Z wait: 45s until next cycle (waiting, not work)
+2026-12-22T22:52:57.545Z cycle 2: scanner starting
+2026-12-22T22:52:58.128Z cycle 2: scanner found 41 doc findings; sonar gate OK; open sonar issues 0
+2026-12-22T22:52:58.128Z cycle 2: finding marker:fixture/docs.md:7 TODO write the setup steps.
+2026-12-22T22:52:58.128Z cycle 2: finding marker:fixture/queue/agents.md:3 TODO write the agents section.
+2026-12-22T22:52:58.128Z cycle 2: finding marker:fixture/queue/checkpoint.md:3 TODO write the checkpoint section.
+2026-12-22T22:52:58.128Z cycle 2: finding marker:fixture/queue/config.md:3 TODO write the config section.
+2026-12-22T22:52:58.128Z cycle 2: finding marker:fixture/queue/demo.md:3 TODO write the demo section.
+2026-12-22T22:52:58.128Z cycle 2: finding marker:fixture/queue/faq.md:3 TODO write the faq section.
+2026-12-22T22:52:58.128Z cycle 2: finding marker:fixture/queue/install.md:3 TODO write the install section.
+2026-12-22T22:52:58.128Z cycle 2: finding marker:fixture/queue/report.md:3 TODO write the report section.
+2026-12-22T22:52:58.128Z cycle 2: finding marker:fixture/queue/sonar.md:3 TODO write the sonar section.
+2026-12-22T22:52:58.129Z cycle 2: finding marker:fixture/queue2/alpha.md:3 TODO write the alpha section.
+2026-12-22T22:52:58.129Z cycle 2: finding marker:fixture/queue2/bravo.md:3 TODO write the bravo section.
+2026-12-22T22:52:58.129Z cycle 2: finding marker:fixture/queue2/charlie.md:3 TODO write the charlie section.
+2026-12-22T22:52:58.129Z cycle 2: finding marker:fixture/queue2/delta.md:3 TODO write the delta section.
+2026-12-22T22:52:58.129Z cycle 2: finding marker:fixture/queue2/echo.md:3 TODO write the echo section.
+2026-12-22T22:52:58.129Z cycle 2: finding marker:fixture/queue2/foxtrot.md:3 TODO write the foxtrot section.
+2026-12-22T22:52:58.129Z cycle 2: finding marker:fixture/queue2/golf.md:3 TODO write the golf section.
+2026-12-22T22:52:58.129Z cycle 2: finding marker:fixture/queue2/hotel.md:3 TODO write the hotel section.
+2026-12-22T22:52:58.129Z cycle 2: finding marker:fixture/queue3/india.md:3 TODO write the india section.
+2026-12-22T22:52:58.129Z cycle 2: finding marker:fixture/queue3/juliet.md:3 TODO write the juliet section.
+2026-12-22T22:52:58.129Z cycle 2: finding marker:fixture/queue3/kilo.md:3 TODO write the kilo section.
+2026-12-22T22:52:58.129Z cycle 2: finding marker:fixture/queue3/lima.md:3 TODO write the lima section.
+2026-12-22T22:52:58.129Z cycle 2: finding marker:fixture/queue3/mike.md:3 TODO write the mike section.
+2026-12-22T22:52:58.129Z cycle 2: finding marker:fixture/queue3/november.md:3 TODO write the november section.
+2026-12-22T22:52:58.129Z cycle 2: finding marker:fixture/queue3/oscar.md:3 TODO write the oscar section.
+2026-12-22T22:52:58.129Z cycle 2: finding marker:fixture/queue3/papa.md:3 TODO write the papa section.
+2026-12-22T22:52:58.129Z cycle 2: finding marker:fixture/queue4/quebec.md:3 TODO write the quebec section.
+2026-12-22T22:52:58.129Z cycle 2: finding brokenLink:fixture/queue4/quebec.md:./quebec-page.md Broken relative link ./quebec-page.md in fixture/queue4/quebec.md
+2026-12-22T22:52:58.129Z cycle 2: finding marker:fixture/queue4/romeo.md:3 TODO write the romeo section.
+2026-12-22T22:52:58.129Z cycle 2: finding brokenLink:fixture/queue4/romeo.md:./romeo-page.md Broken relative link ./romeo-page.md in fixture/queue4/romeo.md
+2026-12-22T22:52:58.129Z cycle 2: finding marker:fixture/queue4/sierra.md:3 TODO write the sierra section.
+2026-12-22T22:52:58.129Z cycle 2: finding brokenLink:fixture/queue4/sierra.md:./sierra-page.md Broken relative link ./sierra-page.md in fixture/queue4/sierra.md
+2026-12-22T22:52:58.129Z cycle 2: finding marker:fixture/queue4/tango.md:3 TODO write the tango section.
+2026-12-22T22:52:58.129Z cycle 2: finding brokenLink:fixture/queue4/tango.md:./tango-page.md Broken relative link ./tango-page.md in fixture/queue4/tango.md
+2026-12-22T22:52:58.129Z cycle 2: finding marker:fixture/queue4/uniform.md:3 TODO write the uniform section.
+2026-12-22T22:52:58.129Z cycle 2: finding brokenLink:fixture/queue4/uniform.md:./uniform-page.md Broken relative link ./uniform-page.md in fixture/queue4/uniform.md
+2026-12-22T22:52:58.129Z cycle 2: finding marker:fixture/queue4/victor.md:3 TODO write the victor section.
+2026-12-22T22:52:58.129Z cycle 2: finding brokenLink:fixture/queue4/victor.md:./victor-page.md Broken relative link ./victor-page.md in fixture/queue4/victor.md
+2026-12-22T22:52:58.129Z cycle 2: finding marker:fixture/queue4/whiskey.md:3 TODO write the whiskey section.
+2026-12-22T22:52:58.129Z cycle 2: finding brokenLink:fixture/queue4/whiskey.md:./whiskey-page.md Broken relative link ./whiskey-page.md in fixture/queue4/whiskey.md
+2026-12-22T22:52:58.130Z cycle 2: finding marker:fixture/queue4/xray.md:3 TODO write the xray section.
+2026-12-22T22:52:58.130Z cycle 2: finding brokenLink:fixture/queue4/xray.md:./xray-page.md Broken relative link ./xray-page.md in fixture/queue4/xray.md
+2026-12-22T22:53:05.368Z scanner-model: Pending documentation tasks and broken links exist, but Sonar gate passes with zero issues.
+2026-12-22T22:53:05.368Z fixer: ENABLE_TIRION_FIX not set to 1, fix held for human
+2026-12-22T22:53:05.368Z cycle 2: fixer no verified fix for brokenLink:fixture/queue4/quebec.md:./quebec-page.md (fixer disabled)
+2026-12-22T22:53:05.527Z gatekeeper: tests passed
+2026-12-22T22:53:06.051Z cycle 2: gatekeeper merge ALLOWED, human merges (tests pass, sonar gate OK)
+2026-12-22T22:53:06.053Z wait: 51s until next cycle (waiting, not work)
+2026-12-22T22:53:57.552Z finish: run pullplug-20261222-165149 cycles 2 report reports/morning-report.md

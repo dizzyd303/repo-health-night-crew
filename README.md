@@ -7,18 +7,18 @@ SonarQube Cloud project: https://sonarqube.us/summary/overall?id=dizzyd303_repo-
 ## The crew
 
 - Scanner finds broken relative links and TODO/FIXME markers in the docs fixture and README, reads SonarQube open issues and quality gate status through the API, and makes one sparse Omega model call per cycle to classify the batch.
-- Fixer hands one safe docs or link fix at a time to Tirion headless (`tirion --prompt`, build mode, workspace access), then verifies by rescanning. It never edits source logic and never pushes. It only runs when `ENABLE_TIRION_FIX=1`.
+- Fixer hands one safe docs or link fix at a time to Tirion headless (`tirion --prompt`, build mode, workspace access), then verifies by rescanning. A git diff allowlist rejects any fix that touches files outside `fixture/**/*.md`, and it never pushes. It only runs when `ENABLE_TIRION_FIX=1`.
 - Gatekeeper runs the test suite, reads the SonarQube gate again, and records merge allowed only when tests pass and the gate is green. Blocked is a normal, honest outcome with the reason logged.
 
 Deterministic code does the work between model calls. The model is `nvidia/nemotron-3.5-lightning-30b-a3b` on NVIDIA's OpenAI-compatible endpoint for both Tirion (custom provider write-in) and Omega (library route, model string `nvidia:nvidia/nemotron-3.5-lightning-30b-a3b`).
 
 ## Checkpoint and resume
 
-Every completed step writes `state/checkpoint.json` atomically (temp file, then rename). Restarting with the same `--run-id` keeps completed steps, counts the restart, and continues. `scripts/pull-the-plug.sh` proves it: start a short run, `kill -9` mid-cycle, restart the same run id, read the resume line in the log.
+Every completed step writes `state/checkpoint.json` atomically (temp file, then rename). Restarting with the same `--run-id` keeps completed cycles and verified fixes, counts the restart, and continues; an interrupted cycle restarts from the scanner, and a verified fix is never repeated because the link already resolves. A corrupt checkpoint is backed up and logged, never silently reset. `scripts/pull-the-plug.sh` proves it: start a short run, `kill -9` mid-cycle, restart the same run id, read the resume line in the log.
 
 ## Run it
 
-Requires Node.js 22.18 or later, Tirion CLI, and keys in the environment. See `.env.example` for names only; real values never go in the repo.
+Requires Node.js 22.18 or later, Tirion CLI (override its path with `TIRION_BIN`), and keys in the environment. See `.env.example` for names only; real values never go in the repo.
 
 ```bash
 npm install
