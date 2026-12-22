@@ -9,6 +9,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import os from "node:os";
+import crypto from "node:crypto";
 
 export const MODEL_ID = "nvidia/nemotron-3.5-lightning-30b-a3b";
 export const OMEGA_MODEL = `nvidia:${MODEL_ID}`;
@@ -167,12 +168,20 @@ export function tirionFix(log, root, issue) {
     return { attempted: false, fixed: false, reason: "fixer disabled" };
   }
   const gitBin = process.env.GIT_BIN || (fs.existsSync("/usr/bin/git") ? "/usr/bin/git" : "git");
-  const gitStatus = () => {
-    const r = spawnSync(gitBin, ["status", "--porcelain", "-uall"], { cwd: root, encoding: "utf8", timeout: 30000 });
+  const git = (argv) => spawnSync(gitBin, argv, { cwd: root, encoding: "utf8", timeout: 30000 });
+  const snapshot = () => {
+    const r = git(["ls-files", "-co", "--exclude-standard"]);
     if (r.error || r.status !== 0) return null;
-    return new Map(String(r.stdout || "").split("\n").filter(Boolean).map((l) => [l.slice(3).trim(), l.slice(0, 2)]));
+    const map = new Map();
+    for (const f of String(r.stdout || "").split("\n").filter(Boolean)) {
+      if (f.startsWith("fixture/") && f.endsWith(".md")) continue;
+      if (f.startsWith("runs/") || f.startsWith("reports/") || f.startsWith("state/")) continue;
+      try { map.set(f, crypto.createHash("sha256").update(fs.readFileSync(path.join(root, f))).digest("hex")); }
+      catch { map.set(f, null); }
+    }
+    return map;
   };
-  const before = gitStatus();
+  const before = snapshot();
   const prompt = `Fix only this broken relative link: ${issue.target} in ${issue.file}. Either correct the link to an existing file or create the missing target page with a one-line heading. Do not edit any other file. Reply with a one-sentence summary.`;
   log.line(`fixer: handing ${issue.id} to Tirion`);
   const tirionBin = process.env.TIRION_BIN || path.join(os.homedir(), ".local", "bin", "tirion");
@@ -188,18 +197,19 @@ export function tirionFix(log, root, issue) {
   });
   const tail = `${run.stdout || ""}\n${run.stderr || ""}`.trim().split("\n").slice(-3).join(" | ");
   log.line(`fixer: tirion exit ${run.status} ${tail.slice(0, 300)}`);
-  const after = gitStatus();
+  const after = snapshot();
   if (!before || !after) {
-    log.line("fixer: allowlist check failed, git status unavailable, fix rejected fail-closed");
-    return { attempted: true, fixed: false, violation: true, reason: "allowlist check failed, git status unavailable" };
+    log.line("fixer: allowlist check failed, git unavailable, fix rejected fail-closed");
+    return { attempted: true, fixed: false, violation: true, reason: "allowlist check failed, git unavailable" };
   }
-  const touched = [...after.keys()].filter((f) => !before.has(f));
-  const outside = touched.filter((f) => !(f.startsWith("fixture/") && f.endsWith(".md")));
+  const outside = [...new Set([...before.keys(), ...after.keys()])].filter((f) => before.get(f) !== after.get(f));
   if (outside.length) {
     log.line(`fixer: Tirion touched files outside fixture allowlist, reverting: ${outside.join(", ")}`);
     for (const f of outside) {
-      if (after.get(f) === "??") fs.rmSync(path.join(root, f), { force: true });
-      else spawnSync(gitBin, ["checkout", "--", f], { cwd: root, encoding: "utf8", timeout: 30000 });
+      git(["reset", "-q", "HEAD", "--", f]);
+      const tracked = git(["cat-file", "-e", `HEAD:${f}`]);
+      if (!tracked.error && tracked.status === 0) git(["checkout", "--", f]);
+      else fs.rmSync(path.join(root, f), { force: true });
     }
   }
   const stillBroken = scanDocs(root).some((i) => i.id === issue.id);
@@ -236,6 +246,7 @@ export function buildReport(state) {
     `- Open Sonar issues (last cycle): ${last.sonarOpenIssues ?? "unknown"}`,
     `- Tests (last cycle): ${last.testsPassed === undefined ? "unknown" : last.testsPassed ? "passed" : "failed"}`,
     `- Merge allowed: ${last.mergeAllowed ? "yes, human merges" : "no"}`,
+    `- Allowlist violation this run: ${state.allowlistViolation ? "yes, merge stays blocked until a human clears it" : "no"}`,
     "",
     "## Fixed",
     ...(fixed.length ? fixed.map((f) => `- ${f.issueId}: ${f.reason}`) : ["- None"]),
@@ -294,6 +305,7 @@ export async function nightRun(args, root = ROOT) {
     if (fixable) {
       const result = tirionFix(log, root, fixable);
       allowlistViolation = Boolean(result.violation);
+      if (allowlistViolation) state.allowlistViolation = true;
       if (result.attempted) state.fixes.push({ issueId: fixable.id, at: stamp(), ...result });
       log.line(`cycle ${cycle}: fixer ${result.fixed ? "verified fix" : "no verified fix"} for ${fixable.id} (${result.reason})`);
     } else {
@@ -304,8 +316,8 @@ export async function nightRun(args, root = ROOT) {
 
     const testsPassed = runTests(log, root);
     const sonarAfter = await sonarStatus();
-    const mergeAllowed = testsPassed && sonarAfter.gate === "OK" && !allowlistViolation;
-    log.line(`cycle ${cycle}: gatekeeper merge ${mergeAllowed ? "ALLOWED, human merges" : "BLOCKED"} (tests ${testsPassed ? "pass" : "fail"}, sonar gate ${sonarAfter.gate}${allowlistViolation ? ", allowlist violation" : ""})`);
+    const mergeAllowed = testsPassed && sonarAfter.gate === "OK" && !allowlistViolation && !state.allowlistViolation;
+    log.line(`cycle ${cycle}: gatekeeper merge ${mergeAllowed ? "ALLOWED, human merges" : "BLOCKED"} (tests ${testsPassed ? "pass" : "fail"}, sonar gate ${sonarAfter.gate}${allowlistViolation || state.allowlistViolation ? ", allowlist violation" : ""})`);
     const remaining = scanDocs(root);
     state.cycles.push({
       cycle, at: stamp(), findings: issues.length,
