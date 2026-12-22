@@ -167,7 +167,7 @@ function tirionFix(log, root, issue) {
     return { attempted: false, fixed: false, reason: "fixer disabled" };
   }
   const gitStatus = () => {
-    const r = spawnSync("git", ["status", "--porcelain"], { cwd: root, encoding: "utf8", timeout: 30000 });
+    const r = spawnSync("/usr/bin/git", ["status", "--porcelain"], { cwd: root, encoding: "utf8", timeout: 30000 });
     return new Set(String(r.stdout || "").split("\n").filter(Boolean).map((l) => l.slice(3).trim()));
   };
   const before = gitStatus();
