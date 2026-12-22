@@ -1,0 +1,486 @@
+2026-12-22T08:36:14.276Z start: run daytime-20261222 duration 360min cycle 20min model nvidia/nemotron-3.5-lightning-30b-a3b
+2026-12-22T08:36:14.276Z cycle 1: scanner starting
+2026-12-22T08:36:14.898Z cycle 1: scanner found 25 doc findings; sonar gate OK; open sonar issues 0
+2026-12-22T08:36:14.898Z cycle 1: finding marker:fixture/docs.md:7 TODO write the setup steps.
+2026-12-22T08:36:14.898Z cycle 1: finding marker:fixture/queue/agents.md:3 TODO write the agents section.
+2026-12-22T08:36:14.898Z cycle 1: finding marker:fixture/queue/checkpoint.md:3 TODO write the checkpoint section.
+2026-12-22T08:36:14.898Z cycle 1: finding marker:fixture/queue/config.md:3 TODO write the config section.
+2026-12-22T08:36:14.898Z cycle 1: finding marker:fixture/queue/demo.md:3 TODO write the demo section.
+2026-12-22T08:36:14.898Z cycle 1: finding marker:fixture/queue/faq.md:3 TODO write the faq section.
+2026-12-22T08:36:14.899Z cycle 1: finding marker:fixture/queue/install.md:3 TODO write the install section.
+2026-12-22T08:36:14.899Z cycle 1: finding marker:fixture/queue/report.md:3 TODO write the report section.
+2026-12-22T08:36:14.899Z cycle 1: finding marker:fixture/queue/sonar.md:3 TODO write the sonar section.
+2026-12-22T08:36:14.899Z cycle 1: finding marker:fixture/queue2/alpha.md:3 TODO write the alpha section.
+2026-12-22T08:36:14.899Z cycle 1: finding brokenLink:fixture/queue2/alpha.md:./alpha-page.md Broken relative link ./alpha-page.md in fixture/queue2/alpha.md
+2026-12-22T08:36:14.899Z cycle 1: finding marker:fixture/queue2/bravo.md:3 TODO write the bravo section.
+2026-12-22T08:36:14.899Z cycle 1: finding brokenLink:fixture/queue2/bravo.md:./bravo-page.md Broken relative link ./bravo-page.md in fixture/queue2/bravo.md
+2026-12-22T08:36:14.899Z cycle 1: finding marker:fixture/queue2/charlie.md:3 TODO write the charlie section.
+2026-12-22T08:36:14.899Z cycle 1: finding brokenLink:fixture/queue2/charlie.md:./charlie-page.md Broken relative link ./charlie-page.md in fixture/queue2/charlie.md
+2026-12-22T08:36:14.899Z cycle 1: finding marker:fixture/queue2/delta.md:3 TODO write the delta section.
+2026-12-22T08:36:14.899Z cycle 1: finding brokenLink:fixture/queue2/delta.md:./delta-page.md Broken relative link ./delta-page.md in fixture/queue2/delta.md
+2026-12-22T08:36:14.899Z cycle 1: finding marker:fixture/queue2/echo.md:3 TODO write the echo section.
+2026-12-22T08:36:14.899Z cycle 1: finding brokenLink:fixture/queue2/echo.md:./echo-page.md Broken relative link ./echo-page.md in fixture/queue2/echo.md
+2026-12-22T08:36:14.899Z cycle 1: finding marker:fixture/queue2/foxtrot.md:3 TODO write the foxtrot section.
+2026-12-22T08:36:14.899Z cycle 1: finding brokenLink:fixture/queue2/foxtrot.md:./foxtrot-page.md Broken relative link ./foxtrot-page.md in fixture/queue2/foxtrot.md
+2026-12-22T08:36:14.899Z cycle 1: finding marker:fixture/queue2/golf.md:3 TODO write the golf section.
+2026-12-22T08:36:14.899Z cycle 1: finding brokenLink:fixture/queue2/golf.md:./golf-page.md Broken relative link ./golf-page.md in fixture/queue2/golf.md
+2026-12-22T08:36:14.899Z cycle 1: finding marker:fixture/queue2/hotel.md:3 TODO write the hotel section.
+2026-12-22T08:36:14.899Z cycle 1: finding brokenLink:fixture/queue2/hotel.md:./hotel-page.md Broken relative link ./hotel-page.md in fixture/queue2/hotel.md
+2026-12-22T08:36:34.546Z scanner-model: The repo has incomplete documentation and broken links.
+2026-12-22T08:36:34.547Z fixer: handing brokenLink:fixture/queue2/alpha.md:./alpha-page.md to Tirion
+2026-12-22T08:36:49.326Z fixer: tirion exit 0 tool: shell, echo "Created alpha-page.md" | tool: glob, * | tirion: completed in 14s, 5 tool calls, 3 files, nvidia/nemotron-3.5-lightning-30b-a3b, 61,994 input and 1,012 output tokens, session sess_ff7a01352d4c31ae
+2026-12-22T08:36:49.327Z cycle 1: fixer verified fix for brokenLink:fixture/queue2/alpha.md:./alpha-page.md (link resolved after Tirion)
+2026-12-22T08:36:49.410Z gatekeeper: tests passed
+2026-12-22T08:36:49.973Z cycle 1: gatekeeper merge ALLOWED, human merges (tests pass, sonar gate OK)
+2026-12-22T08:36:49.974Z wait: 1164s until next cycle (waiting, not work)
+2026-12-22T08:56:14.375Z cycle 2: scanner starting
+2026-12-22T08:56:15.019Z cycle 2: scanner found 24 doc findings; sonar gate OK; open sonar issues 0
+2026-12-22T08:56:15.019Z cycle 2: finding marker:fixture/docs.md:7 TODO write the setup steps.
+2026-12-22T08:56:15.019Z cycle 2: finding marker:fixture/queue/agents.md:3 TODO write the agents section.
+2026-12-22T08:56:15.019Z cycle 2: finding marker:fixture/queue/checkpoint.md:3 TODO write the checkpoint section.
+2026-12-22T08:56:15.019Z cycle 2: finding marker:fixture/queue/config.md:3 TODO write the config section.
+2026-12-22T08:56:15.019Z cycle 2: finding marker:fixture/queue/demo.md:3 TODO write the demo section.
+2026-12-22T08:56:15.019Z cycle 2: finding marker:fixture/queue/faq.md:3 TODO write the faq section.
+2026-12-22T08:56:15.019Z cycle 2: finding marker:fixture/queue/install.md:3 TODO write the install section.
+2026-12-22T08:56:15.019Z cycle 2: finding marker:fixture/queue/report.md:3 TODO write the report section.
+2026-12-22T08:56:15.019Z cycle 2: finding marker:fixture/queue/sonar.md:3 TODO write the sonar section.
+2026-12-22T08:56:15.019Z cycle 2: finding marker:fixture/queue2/alpha.md:3 TODO write the alpha section.
+2026-12-22T08:56:15.019Z cycle 2: finding marker:fixture/queue2/bravo.md:3 TODO write the bravo section.
+2026-12-22T08:56:15.019Z cycle 2: finding brokenLink:fixture/queue2/bravo.md:./bravo-page.md Broken relative link ./bravo-page.md in fixture/queue2/bravo.md
+2026-12-22T08:56:15.019Z cycle 2: finding marker:fixture/queue2/charlie.md:3 TODO write the charlie section.
+2026-12-22T08:56:15.019Z cycle 2: finding brokenLink:fixture/queue2/charlie.md:./charlie-page.md Broken relative link ./charlie-page.md in fixture/queue2/charlie.md
+2026-12-22T08:56:15.019Z cycle 2: finding marker:fixture/queue2/delta.md:3 TODO write the delta section.
+2026-12-22T08:56:15.019Z cycle 2: finding brokenLink:fixture/queue2/delta.md:./delta-page.md Broken relative link ./delta-page.md in fixture/queue2/delta.md
+2026-12-22T08:56:15.019Z cycle 2: finding marker:fixture/queue2/echo.md:3 TODO write the echo section.
+2026-12-22T08:56:15.019Z cycle 2: finding brokenLink:fixture/queue2/echo.md:./echo-page.md Broken relative link ./echo-page.md in fixture/queue2/echo.md
+2026-12-22T08:56:15.019Z cycle 2: finding marker:fixture/queue2/foxtrot.md:3 TODO write the foxtrot section.
+2026-12-22T08:56:15.019Z cycle 2: finding brokenLink:fixture/queue2/foxtrot.md:./foxtrot-page.md Broken relative link ./foxtrot-page.md in fixture/queue2/foxtrot.md
+2026-12-22T08:56:15.019Z cycle 2: finding marker:fixture/queue2/golf.md:3 TODO write the golf section.
+2026-12-22T08:56:15.019Z cycle 2: finding brokenLink:fixture/queue2/golf.md:./golf-page.md Broken relative link ./golf-page.md in fixture/queue2/golf.md
+2026-12-22T08:56:15.019Z cycle 2: finding marker:fixture/queue2/hotel.md:3 TODO write the hotel section.
+2026-12-22T08:56:15.019Z cycle 2: finding brokenLink:fixture/queue2/hotel.md:./hotel-page.md Broken relative link ./hotel-page.md in fixture/queue2/hotel.md
+2026-12-22T08:56:31.157Z scanner-model: The repo has many pending documentation sections and broken internal links, but zero critical sonar issues.
+2026-12-22T08:56:31.157Z fixer: handing brokenLink:fixture/queue2/bravo.md:./bravo-page.md to Tirion
+2026-12-22T08:56:48.624Z fixer: tirion exit 0 tool: write_file, /home/spyda573/repo-health-night-crew/fixture/queue2/bravo-page.md | tool: shell, echo "Created bravo-page.md" | tirion: completed in 16s, 6 tool calls, 3 files, nvidia/nemotron-3.5-lightning-30b-a3b, 62,072 input and 1,191 output tokens, session sess_e689cfc076f65cad
+2026-12-22T08:56:48.625Z cycle 2: fixer verified fix for brokenLink:fixture/queue2/bravo.md:./bravo-page.md (link resolved after Tirion)
+2026-12-22T08:56:48.718Z gatekeeper: tests passed
+2026-12-22T08:56:49.504Z cycle 2: gatekeeper merge ALLOWED, human merges (tests pass, sonar gate OK)
+2026-12-22T08:56:49.505Z wait: 1165s until next cycle (waiting, not work)
+2026-12-22T09:16:14.474Z cycle 3: scanner starting
+2026-12-22T09:16:15.066Z cycle 3: scanner found 23 doc findings; sonar gate OK; open sonar issues 0
+2026-12-22T09:16:15.066Z cycle 3: finding marker:fixture/docs.md:7 TODO write the setup steps.
+2026-12-22T09:16:15.066Z cycle 3: finding marker:fixture/queue/agents.md:3 TODO write the agents section.
+2026-12-22T09:16:15.066Z cycle 3: finding marker:fixture/queue/checkpoint.md:3 TODO write the checkpoint section.
+2026-12-22T09:16:15.066Z cycle 3: finding marker:fixture/queue/config.md:3 TODO write the config section.
+2026-12-22T09:16:15.066Z cycle 3: finding marker:fixture/queue/demo.md:3 TODO write the demo section.
+2026-12-22T09:16:15.066Z cycle 3: finding marker:fixture/queue/faq.md:3 TODO write the faq section.
+2026-12-22T09:16:15.066Z cycle 3: finding marker:fixture/queue/install.md:3 TODO write the install section.
+2026-12-22T09:16:15.066Z cycle 3: finding marker:fixture/queue/report.md:3 TODO write the report section.
+2026-12-22T09:16:15.067Z cycle 3: finding marker:fixture/queue/sonar.md:3 TODO write the sonar section.
+2026-12-22T09:16:15.067Z cycle 3: finding marker:fixture/queue2/alpha.md:3 TODO write the alpha section.
+2026-12-22T09:16:15.067Z cycle 3: finding marker:fixture/queue2/bravo.md:3 TODO write the bravo section.
+2026-12-22T09:16:15.067Z cycle 3: finding marker:fixture/queue2/charlie.md:3 TODO write the charlie section.
+2026-12-22T09:16:15.067Z cycle 3: finding brokenLink:fixture/queue2/charlie.md:./charlie-page.md Broken relative link ./charlie-page.md in fixture/queue2/charlie.md
+2026-12-22T09:16:15.067Z cycle 3: finding marker:fixture/queue2/delta.md:3 TODO write the delta section.
+2026-12-22T09:16:15.067Z cycle 3: finding brokenLink:fixture/queue2/delta.md:./delta-page.md Broken relative link ./delta-page.md in fixture/queue2/delta.md
+2026-12-22T09:16:15.067Z cycle 3: finding marker:fixture/queue2/echo.md:3 TODO write the echo section.
+2026-12-22T09:16:15.067Z cycle 3: finding brokenLink:fixture/queue2/echo.md:./echo-page.md Broken relative link ./echo-page.md in fixture/queue2/echo.md
+2026-12-22T09:16:15.067Z cycle 3: finding marker:fixture/queue2/foxtrot.md:3 TODO write the foxtrot section.
+2026-12-22T09:16:15.067Z cycle 3: finding brokenLink:fixture/queue2/foxtrot.md:./foxtrot-page.md Broken relative link ./foxtrot-page.md in fixture/queue2/foxtrot.md
+2026-12-22T09:16:15.067Z cycle 3: finding marker:fixture/queue2/golf.md:3 TODO write the golf section.
+2026-12-22T09:16:15.067Z cycle 3: finding brokenLink:fixture/queue2/golf.md:./golf-page.md Broken relative link ./golf-page.md in fixture/queue2/golf.md
+2026-12-22T09:16:15.067Z cycle 3: finding marker:fixture/queue2/hotel.md:3 TODO write the hotel section.
+2026-12-22T09:16:15.067Z cycle 3: finding brokenLink:fixture/queue2/hotel.md:./hotel-page.md Broken relative link ./hotel-page.md in fixture/queue2/hotel.md
+2026-12-22T09:16:28.876Z scanner-model: Pending docs TODOs and broken links exist, yet Sonar gate is OK with zero issues.
+2026-12-22T09:16:28.876Z fixer: handing brokenLink:fixture/queue2/charlie.md:./charlie-page.md to Tirion
+2026-12-22T09:16:46.811Z fixer: tirion exit 0 tool: write_file, /home/spyda573/repo-health-night-crew/fixture/queue2/charlie.md | tool: shell, echo "Updated charlie.md" | tirion: completed in 17s, 7 tool calls, 4 files, nvidia/nemotron-3.5-lightning-30b-a3b, 75,088 input and 1,440 output tokens, session sess_2cf10655b3e4df5b
+2026-12-22T09:16:46.811Z cycle 3: fixer verified fix for brokenLink:fixture/queue2/charlie.md:./charlie-page.md (link resolved after Tirion)
+2026-12-22T09:16:46.896Z gatekeeper: tests passed
+2026-12-22T09:16:47.507Z cycle 3: gatekeeper merge ALLOWED, human merges (tests pass, sonar gate OK)
+2026-12-22T09:16:47.508Z wait: 1167s until next cycle (waiting, not work)
+2026-12-22T09:36:14.573Z cycle 4: scanner starting
+2026-12-22T09:36:15.181Z cycle 4: scanner found 22 doc findings; sonar gate OK; open sonar issues 0
+2026-12-22T09:36:15.181Z cycle 4: finding marker:fixture/docs.md:7 TODO write the setup steps.
+2026-12-22T09:36:15.181Z cycle 4: finding marker:fixture/queue/agents.md:3 TODO write the agents section.
+2026-12-22T09:36:15.181Z cycle 4: finding marker:fixture/queue/checkpoint.md:3 TODO write the checkpoint section.
+2026-12-22T09:36:15.181Z cycle 4: finding marker:fixture/queue/config.md:3 TODO write the config section.
+2026-12-22T09:36:15.181Z cycle 4: finding marker:fixture/queue/demo.md:3 TODO write the demo section.
+2026-12-22T09:36:15.181Z cycle 4: finding marker:fixture/queue/faq.md:3 TODO write the faq section.
+2026-12-22T09:36:15.181Z cycle 4: finding marker:fixture/queue/install.md:3 TODO write the install section.
+2026-12-22T09:36:15.181Z cycle 4: finding marker:fixture/queue/report.md:3 TODO write the report section.
+2026-12-22T09:36:15.181Z cycle 4: finding marker:fixture/queue/sonar.md:3 TODO write the sonar section.
+2026-12-22T09:36:15.181Z cycle 4: finding marker:fixture/queue2/alpha.md:3 TODO write the alpha section.
+2026-12-22T09:36:15.181Z cycle 4: finding marker:fixture/queue2/bravo.md:3 TODO write the bravo section.
+2026-12-22T09:36:15.181Z cycle 4: finding marker:fixture/queue2/charlie.md:3 TODO write the charlie section.
+2026-12-22T09:36:15.181Z cycle 4: finding marker:fixture/queue2/delta.md:3 TODO write the delta section.
+2026-12-22T09:36:15.181Z cycle 4: finding brokenLink:fixture/queue2/delta.md:./delta-page.md Broken relative link ./delta-page.md in fixture/queue2/delta.md
+2026-12-22T09:36:15.181Z cycle 4: finding marker:fixture/queue2/echo.md:3 TODO write the echo section.
+2026-12-22T09:36:15.181Z cycle 4: finding brokenLink:fixture/queue2/echo.md:./echo-page.md Broken relative link ./echo-page.md in fixture/queue2/echo.md
+2026-12-22T09:36:15.181Z cycle 4: finding marker:fixture/queue2/foxtrot.md:3 TODO write the foxtrot section.
+2026-12-22T09:36:15.181Z cycle 4: finding brokenLink:fixture/queue2/foxtrot.md:./foxtrot-page.md Broken relative link ./foxtrot-page.md in fixture/queue2/foxtrot.md
+2026-12-22T09:36:15.181Z cycle 4: finding marker:fixture/queue2/golf.md:3 TODO write the golf section.
+2026-12-22T09:36:15.181Z cycle 4: finding brokenLink:fixture/queue2/golf.md:./golf-page.md Broken relative link ./golf-page.md in fixture/queue2/golf.md
+2026-12-22T09:36:15.181Z cycle 4: finding marker:fixture/queue2/hotel.md:3 TODO write the hotel section.
+2026-12-22T09:36:15.181Z cycle 4: finding brokenLink:fixture/queue2/hotel.md:./hotel-page.md Broken relative link ./hotel-page.md in fixture/queue2/hotel.md
+2026-12-22T09:36:22.630Z scanner-model: Many TODO sections and broken links exist, yet sonar passes with zero issues.
+2026-12-22T09:36:22.630Z fixer: handing brokenLink:fixture/queue2/delta.md:./delta-page.md to Tirion
+2026-12-22T09:37:02.897Z fixer: tirion exit 0 tool: shell, echo "done" | tool: read_slice, /home/spyda573/repo-health-night-crew/fixture/queue2/delta.md | tirion: completed in 39s, 25 tool calls, 2 files, 1 canvas, nvidia/nemotron-3.5-lightning-30b-a3b, 271,482 input and 3,336 output tokens, session sess_940f150afac789f0
+2026-12-22T09:37:02.898Z cycle 4: fixer verified fix for brokenLink:fixture/queue2/delta.md:./delta-page.md (link resolved after Tirion)
+2026-12-22T09:37:02.983Z gatekeeper: tests passed
+2026-12-22T09:37:03.627Z cycle 4: gatekeeper merge ALLOWED, human merges (tests pass, sonar gate OK)
+2026-12-22T09:37:03.628Z wait: 1151s until next cycle (waiting, not work)
+2026-12-22T09:56:14.665Z cycle 5: scanner starting
+2026-12-22T09:56:15.417Z cycle 5: scanner found 21 doc findings; sonar gate OK; open sonar issues 0
+2026-12-22T09:56:15.417Z cycle 5: finding marker:fixture/docs.md:7 TODO write the setup steps.
+2026-12-22T09:56:15.417Z cycle 5: finding marker:fixture/queue/agents.md:3 TODO write the agents section.
+2026-12-22T09:56:15.417Z cycle 5: finding marker:fixture/queue/checkpoint.md:3 TODO write the checkpoint section.
+2026-12-22T09:56:15.417Z cycle 5: finding marker:fixture/queue/config.md:3 TODO write the config section.
+2026-12-22T09:56:15.417Z cycle 5: finding marker:fixture/queue/demo.md:3 TODO write the demo section.
+2026-12-22T09:56:15.417Z cycle 5: finding marker:fixture/queue/faq.md:3 TODO write the faq section.
+2026-12-22T09:56:15.417Z cycle 5: finding marker:fixture/queue/install.md:3 TODO write the install section.
+2026-12-22T09:56:15.417Z cycle 5: finding marker:fixture/queue/report.md:3 TODO write the report section.
+2026-12-22T09:56:15.417Z cycle 5: finding marker:fixture/queue/sonar.md:3 TODO write the sonar section.
+2026-12-22T09:56:15.417Z cycle 5: finding marker:fixture/queue2/alpha.md:3 TODO write the alpha section.
+2026-12-22T09:56:15.417Z cycle 5: finding marker:fixture/queue2/bravo.md:3 TODO write the bravo section.
+2026-12-22T09:56:15.417Z cycle 5: finding marker:fixture/queue2/charlie.md:3 TODO write the charlie section.
+2026-12-22T09:56:15.417Z cycle 5: finding marker:fixture/queue2/delta.md:3 TODO write the delta section.
+2026-12-22T09:56:15.417Z cycle 5: finding marker:fixture/queue2/echo.md:3 TODO write the echo section.
+2026-12-22T09:56:15.417Z cycle 5: finding brokenLink:fixture/queue2/echo.md:./echo-page.md Broken relative link ./echo-page.md in fixture/queue2/echo.md
+2026-12-22T09:56:15.417Z cycle 5: finding marker:fixture/queue2/foxtrot.md:3 TODO write the foxtrot section.
+2026-12-22T09:56:15.417Z cycle 5: finding brokenLink:fixture/queue2/foxtrot.md:./foxtrot-page.md Broken relative link ./foxtrot-page.md in fixture/queue2/foxtrot.md
+2026-12-22T09:56:15.417Z cycle 5: finding marker:fixture/queue2/golf.md:3 TODO write the golf section.
+2026-12-22T09:56:15.418Z cycle 5: finding brokenLink:fixture/queue2/golf.md:./golf-page.md Broken relative link ./golf-page.md in fixture/queue2/golf.md
+2026-12-22T09:56:15.418Z cycle 5: finding marker:fixture/queue2/hotel.md:3 TODO write the hotel section.
+2026-12-22T09:56:15.418Z cycle 5: finding brokenLink:fixture/queue2/hotel.md:./hotel-page.md Broken relative link ./hotel-page.md in fixture/queue2/hotel.md
+2026-12-22T09:56:21.323Z scanner-model: Pending docs and broken links exist, but the repo passes quality gates with zero Sonar issues.
+2026-12-22T09:56:21.324Z fixer: handing brokenLink:fixture/queue2/echo.md:./echo-page.md to Tirion
+2026-12-22T09:56:33.215Z fixer: tirion exit 0 tool: write_file, /home/spyda573/repo-health-night-crew/fixture/queue2/echo-page.md | tool: shell, echo "Done" | tirion: completed in 11s, 7 tool calls, 3 files, nvidia/nemotron-3.5-lightning-30b-a3b, 74,604 input and 895 output tokens, session sess_8132532a8747d4b4
+2026-12-22T09:56:33.216Z cycle 5: fixer verified fix for brokenLink:fixture/queue2/echo.md:./echo-page.md (link resolved after Tirion)
+2026-12-22T09:56:33.302Z gatekeeper: tests passed
+2026-12-22T09:56:33.850Z cycle 5: gatekeeper merge ALLOWED, human merges (tests pass, sonar gate OK)
+2026-12-22T09:56:33.851Z wait: 1181s until next cycle (waiting, not work)
+2026-12-22T10:16:14.715Z cycle 6: scanner starting
+2026-12-22T10:16:15.347Z cycle 6: scanner found 20 doc findings; sonar gate OK; open sonar issues 0
+2026-12-22T10:16:15.347Z cycle 6: finding marker:fixture/docs.md:7 TODO write the setup steps.
+2026-12-22T10:16:15.347Z cycle 6: finding marker:fixture/queue/agents.md:3 TODO write the agents section.
+2026-12-22T10:16:15.347Z cycle 6: finding marker:fixture/queue/checkpoint.md:3 TODO write the checkpoint section.
+2026-12-22T10:16:15.347Z cycle 6: finding marker:fixture/queue/config.md:3 TODO write the config section.
+2026-12-22T10:16:15.347Z cycle 6: finding marker:fixture/queue/demo.md:3 TODO write the demo section.
+2026-12-22T10:16:15.347Z cycle 6: finding marker:fixture/queue/faq.md:3 TODO write the faq section.
+2026-12-22T10:16:15.347Z cycle 6: finding marker:fixture/queue/install.md:3 TODO write the install section.
+2026-12-22T10:16:15.347Z cycle 6: finding marker:fixture/queue/report.md:3 TODO write the report section.
+2026-12-22T10:16:15.347Z cycle 6: finding marker:fixture/queue/sonar.md:3 TODO write the sonar section.
+2026-12-22T10:16:15.347Z cycle 6: finding marker:fixture/queue2/alpha.md:3 TODO write the alpha section.
+2026-12-22T10:16:15.347Z cycle 6: finding marker:fixture/queue2/bravo.md:3 TODO write the bravo section.
+2026-12-22T10:16:15.347Z cycle 6: finding marker:fixture/queue2/charlie.md:3 TODO write the charlie section.
+2026-12-22T10:16:15.347Z cycle 6: finding marker:fixture/queue2/delta.md:3 TODO write the delta section.
+2026-12-22T10:16:15.347Z cycle 6: finding marker:fixture/queue2/echo.md:3 TODO write the echo section.
+2026-12-22T10:16:15.347Z cycle 6: finding marker:fixture/queue2/foxtrot.md:3 TODO write the foxtrot section.
+2026-12-22T10:16:15.347Z cycle 6: finding brokenLink:fixture/queue2/foxtrot.md:./foxtrot-page.md Broken relative link ./foxtrot-page.md in fixture/queue2/foxtrot.md
+2026-12-22T10:16:15.347Z cycle 6: finding marker:fixture/queue2/golf.md:3 TODO write the golf section.
+2026-12-22T10:16:15.347Z cycle 6: finding brokenLink:fixture/queue2/golf.md:./golf-page.md Broken relative link ./golf-page.md in fixture/queue2/golf.md
+2026-12-22T10:16:15.347Z cycle 6: finding marker:fixture/queue2/hotel.md:3 TODO write the hotel section.
+2026-12-22T10:16:15.347Z cycle 6: finding brokenLink:fixture/queue2/hotel.md:./hotel-page.md Broken relative link ./hotel-page.md in fixture/queue2/hotel.md
+2026-12-22T10:16:23.064Z scanner-model: The repo has pending documentation and broken links, but passes quality checks.
+2026-12-22T10:16:23.064Z fixer: handing brokenLink:fixture/queue2/foxtrot.md:./foxtrot-page.md to Tirion
+2026-12-22T10:16:35.977Z fixer: tirion exit 0 tirion: provider retry 1, rate limited, retrying in 0s | tool: read_slice, /home/spyda573/repo-health-night-crew/fixture/queue2/foxtrot.md | tirion: completed in 12s, 5 tool calls, 3 files, nvidia/nemotron-3.5-lightning-30b-a3b, 62,142 input and 756 output tokens, session sess_73265c36a6c02a46
+2026-12-22T10:16:35.978Z cycle 6: fixer verified fix for brokenLink:fixture/queue2/foxtrot.md:./foxtrot-page.md (link resolved after Tirion)
+2026-12-22T10:16:36.061Z gatekeeper: tests passed
+2026-12-22T10:16:36.662Z cycle 6: gatekeeper merge ALLOWED, human merges (tests pass, sonar gate OK)
+2026-12-22T10:16:36.663Z wait: 1178s until next cycle (waiting, not work)
+2026-12-22T10:36:14.732Z cycle 7: scanner starting
+2026-12-22T10:36:15.379Z cycle 7: scanner found 19 doc findings; sonar gate OK; open sonar issues 0
+2026-12-22T10:36:15.379Z cycle 7: finding marker:fixture/docs.md:7 TODO write the setup steps.
+2026-12-22T10:36:15.379Z cycle 7: finding marker:fixture/queue/agents.md:3 TODO write the agents section.
+2026-12-22T10:36:15.379Z cycle 7: finding marker:fixture/queue/checkpoint.md:3 TODO write the checkpoint section.
+2026-12-22T10:36:15.379Z cycle 7: finding marker:fixture/queue/config.md:3 TODO write the config section.
+2026-12-22T10:36:15.379Z cycle 7: finding marker:fixture/queue/demo.md:3 TODO write the demo section.
+2026-12-22T10:36:15.379Z cycle 7: finding marker:fixture/queue/faq.md:3 TODO write the faq section.
+2026-12-22T10:36:15.379Z cycle 7: finding marker:fixture/queue/install.md:3 TODO write the install section.
+2026-12-22T10:36:15.379Z cycle 7: finding marker:fixture/queue/report.md:3 TODO write the report section.
+2026-12-22T10:36:15.379Z cycle 7: finding marker:fixture/queue/sonar.md:3 TODO write the sonar section.
+2026-12-22T10:36:15.379Z cycle 7: finding marker:fixture/queue2/alpha.md:3 TODO write the alpha section.
+2026-12-22T10:36:15.379Z cycle 7: finding marker:fixture/queue2/bravo.md:3 TODO write the bravo section.
+2026-12-22T10:36:15.379Z cycle 7: finding marker:fixture/queue2/charlie.md:3 TODO write the charlie section.
+2026-12-22T10:36:15.379Z cycle 7: finding marker:fixture/queue2/delta.md:3 TODO write the delta section.
+2026-12-22T10:36:15.379Z cycle 7: finding marker:fixture/queue2/echo.md:3 TODO write the echo section.
+2026-12-22T10:36:15.379Z cycle 7: finding marker:fixture/queue2/foxtrot.md:3 TODO write the foxtrot section.
+2026-12-22T10:36:15.379Z cycle 7: finding marker:fixture/queue2/golf.md:3 TODO write the golf section.
+2026-12-22T10:36:15.379Z cycle 7: finding brokenLink:fixture/queue2/golf.md:./golf-page.md Broken relative link ./golf-page.md in fixture/queue2/golf.md
+2026-12-22T10:36:15.379Z cycle 7: finding marker:fixture/queue2/hotel.md:3 TODO write the hotel section.
+2026-12-22T10:36:15.379Z cycle 7: finding brokenLink:fixture/queue2/hotel.md:./hotel-page.md Broken relative link ./hotel-page.md in fixture/queue2/hotel.md
+2026-12-22T10:36:24.182Z scanner-model: The repo has 16 pending documentation tasks and 2 broken links, yet Sonar gate is OK with zero issues.
+2026-12-22T10:36:24.182Z fixer: handing brokenLink:fixture/queue2/golf.md:./golf-page.md to Tirion
+2026-12-22T10:36:45.216Z fixer: tirion exit 0 tool: apply_patch, /home/spyda573/repo-health-night-crew/fixture/queue2/golf-page.md | tool: shell, echo "Done" | tirion: completed in 20s, 5 tool calls, 4 files, nvidia/nemotron-3.5-lightning-30b-a3b, 63,081 input and 1,193 output tokens, session sess_6b67a6bc5aeab668
+2026-12-22T10:36:45.217Z cycle 7: fixer verified fix for brokenLink:fixture/queue2/golf.md:./golf-page.md (link resolved after Tirion)
+2026-12-22T10:36:45.296Z gatekeeper: tests passed
+2026-12-22T10:36:45.927Z cycle 7: gatekeeper merge ALLOWED, human merges (tests pass, sonar gate OK)
+2026-12-22T10:36:45.928Z wait: 1169s until next cycle (waiting, not work)
+2026-12-22T10:56:14.831Z cycle 8: scanner starting
+2026-12-22T10:56:15.408Z cycle 8: scanner found 18 doc findings; sonar gate OK; open sonar issues 0
+2026-12-22T10:56:15.408Z cycle 8: finding marker:fixture/docs.md:7 TODO write the setup steps.
+2026-12-22T10:56:15.408Z cycle 8: finding marker:fixture/queue/agents.md:3 TODO write the agents section.
+2026-12-22T10:56:15.408Z cycle 8: finding marker:fixture/queue/checkpoint.md:3 TODO write the checkpoint section.
+2026-12-22T10:56:15.408Z cycle 8: finding marker:fixture/queue/config.md:3 TODO write the config section.
+2026-12-22T10:56:15.408Z cycle 8: finding marker:fixture/queue/demo.md:3 TODO write the demo section.
+2026-12-22T10:56:15.408Z cycle 8: finding marker:fixture/queue/faq.md:3 TODO write the faq section.
+2026-12-22T10:56:15.408Z cycle 8: finding marker:fixture/queue/install.md:3 TODO write the install section.
+2026-12-22T10:56:15.408Z cycle 8: finding marker:fixture/queue/report.md:3 TODO write the report section.
+2026-12-22T10:56:15.408Z cycle 8: finding marker:fixture/queue/sonar.md:3 TODO write the sonar section.
+2026-12-22T10:56:15.408Z cycle 8: finding marker:fixture/queue2/alpha.md:3 TODO write the alpha section.
+2026-12-22T10:56:15.408Z cycle 8: finding marker:fixture/queue2/bravo.md:3 TODO write the bravo section.
+2026-12-22T10:56:15.408Z cycle 8: finding marker:fixture/queue2/charlie.md:3 TODO write the charlie section.
+2026-12-22T10:56:15.408Z cycle 8: finding marker:fixture/queue2/delta.md:3 TODO write the delta section.
+2026-12-22T10:56:15.408Z cycle 8: finding marker:fixture/queue2/echo.md:3 TODO write the echo section.
+2026-12-22T10:56:15.408Z cycle 8: finding marker:fixture/queue2/foxtrot.md:3 TODO write the foxtrot section.
+2026-12-22T10:56:15.408Z cycle 8: finding marker:fixture/queue2/golf.md:3 TODO write the golf section.
+2026-12-22T10:56:15.408Z cycle 8: finding marker:fixture/queue2/hotel.md:3 TODO write the hotel section.
+2026-12-22T10:56:15.408Z cycle 8: finding brokenLink:fixture/queue2/hotel.md:./hotel-page.md Broken relative link ./hotel-page.md in fixture/queue2/hotel.md
+2026-12-22T10:56:24.834Z scanner-model: The repo has many undocumented TODOs and a broken link, but Sonar gate is OK with zero open issues.
+2026-12-22T10:56:24.834Z fixer: handing brokenLink:fixture/queue2/hotel.md:./hotel-page.md to Tirion
+2026-12-22T10:56:40.880Z fixer: tirion exit 0 tool: read_slice, /home/spyda573/repo-health-night-crew/fixture/queue2/hotel.md | tirion: provider retry 1, rate limited, retrying in 0s | tirion: completed in 15s, 5 tool calls, 3 files, nvidia/nemotron-3.5-lightning-30b-a3b, 62,127 input and 726 output tokens, session sess_1d71cc4437c05e76
+2026-12-22T10:56:40.880Z cycle 8: fixer verified fix for brokenLink:fixture/queue2/hotel.md:./hotel-page.md (link resolved after Tirion)
+2026-12-22T10:56:40.962Z gatekeeper: tests passed
+2026-12-22T10:56:41.545Z cycle 8: gatekeeper merge ALLOWED, human merges (tests pass, sonar gate OK)
+2026-12-22T10:56:41.546Z wait: 1173s until next cycle (waiting, not work)
+2026-12-22T11:16:14.861Z cycle 9: scanner starting
+2026-12-22T11:16:15.483Z cycle 9: scanner found 17 doc findings; sonar gate OK; open sonar issues 0
+2026-12-22T11:16:15.484Z cycle 9: finding marker:fixture/docs.md:7 TODO write the setup steps.
+2026-12-22T11:16:15.484Z cycle 9: finding marker:fixture/queue/agents.md:3 TODO write the agents section.
+2026-12-22T11:16:15.484Z cycle 9: finding marker:fixture/queue/checkpoint.md:3 TODO write the checkpoint section.
+2026-12-22T11:16:15.484Z cycle 9: finding marker:fixture/queue/config.md:3 TODO write the config section.
+2026-12-22T11:16:15.484Z cycle 9: finding marker:fixture/queue/demo.md:3 TODO write the demo section.
+2026-12-22T11:16:15.484Z cycle 9: finding marker:fixture/queue/faq.md:3 TODO write the faq section.
+2026-12-22T11:16:15.484Z cycle 9: finding marker:fixture/queue/install.md:3 TODO write the install section.
+2026-12-22T11:16:15.484Z cycle 9: finding marker:fixture/queue/report.md:3 TODO write the report section.
+2026-12-22T11:16:15.484Z cycle 9: finding marker:fixture/queue/sonar.md:3 TODO write the sonar section.
+2026-12-22T11:16:15.484Z cycle 9: finding marker:fixture/queue2/alpha.md:3 TODO write the alpha section.
+2026-12-22T11:16:15.484Z cycle 9: finding marker:fixture/queue2/bravo.md:3 TODO write the bravo section.
+2026-12-22T11:16:15.484Z cycle 9: finding marker:fixture/queue2/charlie.md:3 TODO write the charlie section.
+2026-12-22T11:16:15.484Z cycle 9: finding marker:fixture/queue2/delta.md:3 TODO write the delta section.
+2026-12-22T11:16:15.484Z cycle 9: finding marker:fixture/queue2/echo.md:3 TODO write the echo section.
+2026-12-22T11:16:15.484Z cycle 9: finding marker:fixture/queue2/foxtrot.md:3 TODO write the foxtrot section.
+2026-12-22T11:16:15.484Z cycle 9: finding marker:fixture/queue2/golf.md:3 TODO write the golf section.
+2026-12-22T11:16:15.484Z cycle 9: finding marker:fixture/queue2/hotel.md:3 TODO write the hotel section.
+2026-12-22T11:16:21.362Z scanner-model: Documentation is incomplete, yet code quality is clean.
+2026-12-22T11:16:21.362Z cycle 9: fixer no new safe fix to attempt
+2026-12-22T11:16:21.448Z gatekeeper: tests passed
+2026-12-22T11:16:21.995Z cycle 9: gatekeeper merge ALLOWED, human merges (tests pass, sonar gate OK)
+2026-12-22T11:16:21.996Z wait: 1193s until next cycle (waiting, not work)
+2026-12-22T11:36:14.961Z cycle 10: scanner starting
+2026-12-22T11:36:15.576Z cycle 10: scanner found 17 doc findings; sonar gate OK; open sonar issues 0
+2026-12-22T11:36:15.576Z cycle 10: finding marker:fixture/docs.md:7 TODO write the setup steps.
+2026-12-22T11:36:15.576Z cycle 10: finding marker:fixture/queue/agents.md:3 TODO write the agents section.
+2026-12-22T11:36:15.576Z cycle 10: finding marker:fixture/queue/checkpoint.md:3 TODO write the checkpoint section.
+2026-12-22T11:36:15.576Z cycle 10: finding marker:fixture/queue/config.md:3 TODO write the config section.
+2026-12-22T11:36:15.576Z cycle 10: finding marker:fixture/queue/demo.md:3 TODO write the demo section.
+2026-12-22T11:36:15.576Z cycle 10: finding marker:fixture/queue/faq.md:3 TODO write the faq section.
+2026-12-22T11:36:15.576Z cycle 10: finding marker:fixture/queue/install.md:3 TODO write the install section.
+2026-12-22T11:36:15.576Z cycle 10: finding marker:fixture/queue/report.md:3 TODO write the report section.
+2026-12-22T11:36:15.576Z cycle 10: finding marker:fixture/queue/sonar.md:3 TODO write the sonar section.
+2026-12-22T11:36:15.576Z cycle 10: finding marker:fixture/queue2/alpha.md:3 TODO write the alpha section.
+2026-12-22T11:36:15.576Z cycle 10: finding marker:fixture/queue2/bravo.md:3 TODO write the bravo section.
+2026-12-22T11:36:15.576Z cycle 10: finding marker:fixture/queue2/charlie.md:3 TODO write the charlie section.
+2026-12-22T11:36:15.576Z cycle 10: finding marker:fixture/queue2/delta.md:3 TODO write the delta section.
+2026-12-22T11:36:15.576Z cycle 10: finding marker:fixture/queue2/echo.md:3 TODO write the echo section.
+2026-12-22T11:36:15.576Z cycle 10: finding marker:fixture/queue2/foxtrot.md:3 TODO write the foxtrot section.
+2026-12-22T11:36:15.577Z cycle 10: finding marker:fixture/queue2/golf.md:3 TODO write the golf section.
+2026-12-22T11:36:15.577Z cycle 10: finding marker:fixture/queue2/hotel.md:3 TODO write the hotel section.
+2026-12-22T11:36:21.199Z scanner-model: The repo has pending documentation tasks but meets sonar quality standards.
+2026-12-22T11:36:21.199Z cycle 10: fixer no new safe fix to attempt
+2026-12-22T11:36:21.285Z gatekeeper: tests passed
+2026-12-22T11:36:21.829Z cycle 10: gatekeeper merge ALLOWED, human merges (tests pass, sonar gate OK)
+2026-12-22T11:36:21.830Z wait: 1193s until next cycle (waiting, not work)
+2026-12-22T11:56:15.061Z cycle 11: scanner starting
+2026-12-22T11:56:15.807Z cycle 11: scanner found 17 doc findings; sonar gate OK; open sonar issues 0
+2026-12-22T11:56:15.807Z cycle 11: finding marker:fixture/docs.md:7 TODO write the setup steps.
+2026-12-22T11:56:15.807Z cycle 11: finding marker:fixture/queue/agents.md:3 TODO write the agents section.
+2026-12-22T11:56:15.807Z cycle 11: finding marker:fixture/queue/checkpoint.md:3 TODO write the checkpoint section.
+2026-12-22T11:56:15.807Z cycle 11: finding marker:fixture/queue/config.md:3 TODO write the config section.
+2026-12-22T11:56:15.807Z cycle 11: finding marker:fixture/queue/demo.md:3 TODO write the demo section.
+2026-12-22T11:56:15.807Z cycle 11: finding marker:fixture/queue/faq.md:3 TODO write the faq section.
+2026-12-22T11:56:15.807Z cycle 11: finding marker:fixture/queue/install.md:3 TODO write the install section.
+2026-12-22T11:56:15.807Z cycle 11: finding marker:fixture/queue/report.md:3 TODO write the report section.
+2026-12-22T11:56:15.807Z cycle 11: finding marker:fixture/queue/sonar.md:3 TODO write the sonar section.
+2026-12-22T11:56:15.807Z cycle 11: finding marker:fixture/queue2/alpha.md:3 TODO write the alpha section.
+2026-12-22T11:56:15.807Z cycle 11: finding marker:fixture/queue2/bravo.md:3 TODO write the bravo section.
+2026-12-22T11:56:15.807Z cycle 11: finding marker:fixture/queue2/charlie.md:3 TODO write the charlie section.
+2026-12-22T11:56:15.807Z cycle 11: finding marker:fixture/queue2/delta.md:3 TODO write the delta section.
+2026-12-22T11:56:15.807Z cycle 11: finding marker:fixture/queue2/echo.md:3 TODO write the echo section.
+2026-12-22T11:56:15.807Z cycle 11: finding marker:fixture/queue2/foxtrot.md:3 TODO write the foxtrot section.
+2026-12-22T11:56:15.807Z cycle 11: finding marker:fixture/queue2/golf.md:3 TODO write the golf section.
+2026-12-22T11:56:15.807Z cycle 11: finding marker:fixture/queue2/hotel.md:3 TODO write the hotel section.
+2026-12-22T11:56:26.185Z scanner-model: Many TODO sections are missing, but code quality is clean with zero sonar issues.
+2026-12-22T11:56:26.185Z cycle 11: fixer no new safe fix to attempt
+2026-12-22T11:56:26.267Z gatekeeper: tests passed
+2026-12-22T11:56:26.784Z cycle 11: gatekeeper merge ALLOWED, human merges (tests pass, sonar gate OK)
+2026-12-22T11:56:26.785Z wait: 1188s until next cycle (waiting, not work)
+2026-12-22T12:16:15.063Z cycle 12: scanner starting
+2026-12-22T12:16:15.724Z cycle 12: scanner found 17 doc findings; sonar gate OK; open sonar issues 0
+2026-12-22T12:16:15.724Z cycle 12: finding marker:fixture/docs.md:7 TODO write the setup steps.
+2026-12-22T12:16:15.724Z cycle 12: finding marker:fixture/queue/agents.md:3 TODO write the agents section.
+2026-12-22T12:16:15.724Z cycle 12: finding marker:fixture/queue/checkpoint.md:3 TODO write the checkpoint section.
+2026-12-22T12:16:15.724Z cycle 12: finding marker:fixture/queue/config.md:3 TODO write the config section.
+2026-12-22T12:16:15.724Z cycle 12: finding marker:fixture/queue/demo.md:3 TODO write the demo section.
+2026-12-22T12:16:15.724Z cycle 12: finding marker:fixture/queue/faq.md:3 TODO write the faq section.
+2026-12-22T12:16:15.724Z cycle 12: finding marker:fixture/queue/install.md:3 TODO write the install section.
+2026-12-22T12:16:15.724Z cycle 12: finding marker:fixture/queue/report.md:3 TODO write the report section.
+2026-12-22T12:16:15.724Z cycle 12: finding marker:fixture/queue/sonar.md:3 TODO write the sonar section.
+2026-12-22T12:16:15.724Z cycle 12: finding marker:fixture/queue2/alpha.md:3 TODO write the alpha section.
+2026-12-22T12:16:15.724Z cycle 12: finding marker:fixture/queue2/bravo.md:3 TODO write the bravo section.
+2026-12-22T12:16:15.724Z cycle 12: finding marker:fixture/queue2/charlie.md:3 TODO write the charlie section.
+2026-12-22T12:16:15.724Z cycle 12: finding marker:fixture/queue2/delta.md:3 TODO write the delta section.
+2026-12-22T12:16:15.724Z cycle 12: finding marker:fixture/queue2/echo.md:3 TODO write the echo section.
+2026-12-22T12:16:15.724Z cycle 12: finding marker:fixture/queue2/foxtrot.md:3 TODO write the foxtrot section.
+2026-12-22T12:16:15.724Z cycle 12: finding marker:fixture/queue2/golf.md:3 TODO write the golf section.
+2026-12-22T12:16:15.724Z cycle 12: finding marker:fixture/queue2/hotel.md:3 TODO write the hotel section.
+2026-12-22T12:16:22.496Z scanner-model: The repo has pending documentation tasks but passes Sonar quality with zero open issues.
+2026-12-22T12:16:22.496Z cycle 12: fixer no new safe fix to attempt
+2026-12-22T12:16:22.576Z gatekeeper: tests passed
+2026-12-22T12:16:23.131Z cycle 12: gatekeeper merge ALLOWED, human merges (tests pass, sonar gate OK)
+2026-12-22T12:16:23.131Z wait: 1192s until next cycle (waiting, not work)
+2026-12-22T12:36:15.123Z cycle 13: scanner starting
+2026-12-22T12:36:15.758Z cycle 13: scanner found 17 doc findings; sonar gate OK; open sonar issues 0
+2026-12-22T12:36:15.758Z cycle 13: finding marker:fixture/docs.md:7 TODO write the setup steps.
+2026-12-22T12:36:15.758Z cycle 13: finding marker:fixture/queue/agents.md:3 TODO write the agents section.
+2026-12-22T12:36:15.758Z cycle 13: finding marker:fixture/queue/checkpoint.md:3 TODO write the checkpoint section.
+2026-12-22T12:36:15.758Z cycle 13: finding marker:fixture/queue/config.md:3 TODO write the config section.
+2026-12-22T12:36:15.758Z cycle 13: finding marker:fixture/queue/demo.md:3 TODO write the demo section.
+2026-12-22T12:36:15.758Z cycle 13: finding marker:fixture/queue/faq.md:3 TODO write the faq section.
+2026-12-22T12:36:15.758Z cycle 13: finding marker:fixture/queue/install.md:3 TODO write the install section.
+2026-12-22T12:36:15.758Z cycle 13: finding marker:fixture/queue/report.md:3 TODO write the report section.
+2026-12-22T12:36:15.758Z cycle 13: finding marker:fixture/queue/sonar.md:3 TODO write the sonar section.
+2026-12-22T12:36:15.758Z cycle 13: finding marker:fixture/queue2/alpha.md:3 TODO write the alpha section.
+2026-12-22T12:36:15.758Z cycle 13: finding marker:fixture/queue2/bravo.md:3 TODO write the bravo section.
+2026-12-22T12:36:15.758Z cycle 13: finding marker:fixture/queue2/charlie.md:3 TODO write the charlie section.
+2026-12-22T12:36:15.758Z cycle 13: finding marker:fixture/queue2/delta.md:3 TODO write the delta section.
+2026-12-22T12:36:15.758Z cycle 13: finding marker:fixture/queue2/echo.md:3 TODO write the echo section.
+2026-12-22T12:36:15.758Z cycle 13: finding marker:fixture/queue2/foxtrot.md:3 TODO write the foxtrot section.
+2026-12-22T12:36:15.758Z cycle 13: finding marker:fixture/queue2/golf.md:3 TODO write the golf section.
+2026-12-22T12:36:15.758Z cycle 13: finding marker:fixture/queue2/hotel.md:3 TODO write the hotel section.
+2026-12-22T12:36:25.243Z scanner-model: The findings are 17 pending documentation tasks, and Sonar passes clean with zero open issues.
+2026-12-22T12:36:25.244Z cycle 13: fixer no new safe fix to attempt
+2026-12-22T12:36:25.323Z gatekeeper: tests passed
+2026-12-22T12:36:25.932Z cycle 13: gatekeeper merge ALLOWED, human merges (tests pass, sonar gate OK)
+2026-12-22T12:36:25.933Z wait: 1189s until next cycle (waiting, not work)
+2026-12-22T12:56:15.172Z cycle 14: scanner starting
+2026-12-22T12:56:15.724Z cycle 14: scanner found 17 doc findings; sonar gate OK; open sonar issues 0
+2026-12-22T12:56:15.724Z cycle 14: finding marker:fixture/docs.md:7 TODO write the setup steps.
+2026-12-22T12:56:15.724Z cycle 14: finding marker:fixture/queue/agents.md:3 TODO write the agents section.
+2026-12-22T12:56:15.724Z cycle 14: finding marker:fixture/queue/checkpoint.md:3 TODO write the checkpoint section.
+2026-12-22T12:56:15.724Z cycle 14: finding marker:fixture/queue/config.md:3 TODO write the config section.
+2026-12-22T12:56:15.724Z cycle 14: finding marker:fixture/queue/demo.md:3 TODO write the demo section.
+2026-12-22T12:56:15.724Z cycle 14: finding marker:fixture/queue/faq.md:3 TODO write the faq section.
+2026-12-22T12:56:15.724Z cycle 14: finding marker:fixture/queue/install.md:3 TODO write the install section.
+2026-12-22T12:56:15.724Z cycle 14: finding marker:fixture/queue/report.md:3 TODO write the report section.
+2026-12-22T12:56:15.724Z cycle 14: finding marker:fixture/queue/sonar.md:3 TODO write the sonar section.
+2026-12-22T12:56:15.724Z cycle 14: finding marker:fixture/queue2/alpha.md:3 TODO write the alpha section.
+2026-12-22T12:56:15.724Z cycle 14: finding marker:fixture/queue2/bravo.md:3 TODO write the bravo section.
+2026-12-22T12:56:15.724Z cycle 14: finding marker:fixture/queue2/charlie.md:3 TODO write the charlie section.
+2026-12-22T12:56:15.724Z cycle 14: finding marker:fixture/queue2/delta.md:3 TODO write the delta section.
+2026-12-22T12:56:15.724Z cycle 14: finding marker:fixture/queue2/echo.md:3 TODO write the echo section.
+2026-12-22T12:56:15.724Z cycle 14: finding marker:fixture/queue2/foxtrot.md:3 TODO write the foxtrot section.
+2026-12-22T12:56:15.724Z cycle 14: finding marker:fixture/queue2/golf.md:3 TODO write the golf section.
+2026-12-22T12:56:15.724Z cycle 14: finding marker:fixture/queue2/hotel.md:3 TODO write the hotel section.
+2026-12-22T12:56:28.189Z scanner-model: Documentation is incomplete, but code quality is clean with zero open Sonar issues.
+2026-12-22T12:56:28.189Z cycle 14: fixer no new safe fix to attempt
+2026-12-22T12:56:28.278Z gatekeeper: tests passed
+2026-12-22T12:56:28.810Z cycle 14: gatekeeper merge ALLOWED, human merges (tests pass, sonar gate OK)
+2026-12-22T12:56:28.811Z wait: 1186s until next cycle (waiting, not work)
+2026-12-22T13:16:15.272Z cycle 15: scanner starting
+2026-12-22T13:16:15.878Z cycle 15: scanner found 17 doc findings; sonar gate OK; open sonar issues 0
+2026-12-22T13:16:15.878Z cycle 15: finding marker:fixture/docs.md:7 TODO write the setup steps.
+2026-12-22T13:16:15.878Z cycle 15: finding marker:fixture/queue/agents.md:3 TODO write the agents section.
+2026-12-22T13:16:15.878Z cycle 15: finding marker:fixture/queue/checkpoint.md:3 TODO write the checkpoint section.
+2026-12-22T13:16:15.878Z cycle 15: finding marker:fixture/queue/config.md:3 TODO write the config section.
+2026-12-22T13:16:15.878Z cycle 15: finding marker:fixture/queue/demo.md:3 TODO write the demo section.
+2026-12-22T13:16:15.878Z cycle 15: finding marker:fixture/queue/faq.md:3 TODO write the faq section.
+2026-12-22T13:16:15.878Z cycle 15: finding marker:fixture/queue/install.md:3 TODO write the install section.
+2026-12-22T13:16:15.878Z cycle 15: finding marker:fixture/queue/report.md:3 TODO write the report section.
+2026-12-22T13:16:15.878Z cycle 15: finding marker:fixture/queue/sonar.md:3 TODO write the sonar section.
+2026-12-22T13:16:15.878Z cycle 15: finding marker:fixture/queue2/alpha.md:3 TODO write the alpha section.
+2026-12-22T13:16:15.878Z cycle 15: finding marker:fixture/queue2/bravo.md:3 TODO write the bravo section.
+2026-12-22T13:16:15.878Z cycle 15: finding marker:fixture/queue2/charlie.md:3 TODO write the charlie section.
+2026-12-22T13:16:15.878Z cycle 15: finding marker:fixture/queue2/delta.md:3 TODO write the delta section.
+2026-12-22T13:16:15.878Z cycle 15: finding marker:fixture/queue2/echo.md:3 TODO write the echo section.
+2026-12-22T13:16:15.878Z cycle 15: finding marker:fixture/queue2/foxtrot.md:3 TODO write the foxtrot section.
+2026-12-22T13:16:15.878Z cycle 15: finding marker:fixture/queue2/golf.md:3 TODO write the golf section.
+2026-12-22T13:16:15.878Z cycle 15: finding marker:fixture/queue2/hotel.md:3 TODO write the hotel section.
+2026-12-22T13:16:22.648Z scanner-model: The repo has 17 pending documentation TODOs but passes sonar with zero open issues.
+2026-12-22T13:16:22.648Z cycle 15: fixer no new safe fix to attempt
+2026-12-22T13:16:22.729Z gatekeeper: tests passed
+2026-12-22T13:16:23.313Z cycle 15: gatekeeper merge ALLOWED, human merges (tests pass, sonar gate OK)
+2026-12-22T13:16:23.314Z wait: 1192s until next cycle (waiting, not work)
+2026-12-22T13:36:15.363Z cycle 16: scanner starting
+2026-12-22T13:36:16.075Z cycle 16: scanner found 17 doc findings; sonar gate OK; open sonar issues 0
+2026-12-22T13:36:16.075Z cycle 16: finding marker:fixture/docs.md:7 TODO write the setup steps.
+2026-12-22T13:36:16.075Z cycle 16: finding marker:fixture/queue/agents.md:3 TODO write the agents section.
+2026-12-22T13:36:16.075Z cycle 16: finding marker:fixture/queue/checkpoint.md:3 TODO write the checkpoint section.
+2026-12-22T13:36:16.075Z cycle 16: finding marker:fixture/queue/config.md:3 TODO write the config section.
+2026-12-22T13:36:16.075Z cycle 16: finding marker:fixture/queue/demo.md:3 TODO write the demo section.
+2026-12-22T13:36:16.075Z cycle 16: finding marker:fixture/queue/faq.md:3 TODO write the faq section.
+2026-12-22T13:36:16.075Z cycle 16: finding marker:fixture/queue/install.md:3 TODO write the install section.
+2026-12-22T13:36:16.075Z cycle 16: finding marker:fixture/queue/report.md:3 TODO write the report section.
+2026-12-22T13:36:16.075Z cycle 16: finding marker:fixture/queue/sonar.md:3 TODO write the sonar section.
+2026-12-22T13:36:16.075Z cycle 16: finding marker:fixture/queue2/alpha.md:3 TODO write the alpha section.
+2026-12-22T13:36:16.075Z cycle 16: finding marker:fixture/queue2/bravo.md:3 TODO write the bravo section.
+2026-12-22T13:36:16.075Z cycle 16: finding marker:fixture/queue2/charlie.md:3 TODO write the charlie section.
+2026-12-22T13:36:16.075Z cycle 16: finding marker:fixture/queue2/delta.md:3 TODO write the delta section.
+2026-12-22T13:36:16.075Z cycle 16: finding marker:fixture/queue2/echo.md:3 TODO write the echo section.
+2026-12-22T13:36:16.075Z cycle 16: finding marker:fixture/queue2/foxtrot.md:3 TODO write the foxtrot section.
+2026-12-22T13:36:16.075Z cycle 16: finding marker:fixture/queue2/golf.md:3 TODO write the golf section.
+2026-12-22T13:36:16.075Z cycle 16: finding marker:fixture/queue2/hotel.md:3 TODO write the hotel section.
+2026-12-22T13:36:24.810Z scanner-model: The repo has many pending documentation tasks but zero Sonar code quality issues.
+2026-12-22T13:36:24.811Z cycle 16: fixer no new safe fix to attempt
+2026-12-22T13:36:24.896Z gatekeeper: tests passed
+2026-12-22T13:36:25.407Z cycle 16: gatekeeper merge ALLOWED, human merges (tests pass, sonar gate OK)
+2026-12-22T13:36:25.408Z wait: 1190s until next cycle (waiting, not work)
+2026-12-22T13:56:15.463Z cycle 17: scanner starting
+2026-12-22T13:56:16.018Z cycle 17: scanner found 17 doc findings; sonar gate OK; open sonar issues 0
+2026-12-22T13:56:16.018Z cycle 17: finding marker:fixture/docs.md:7 TODO write the setup steps.
+2026-12-22T13:56:16.018Z cycle 17: finding marker:fixture/queue/agents.md:3 TODO write the agents section.
+2026-12-22T13:56:16.018Z cycle 17: finding marker:fixture/queue/checkpoint.md:3 TODO write the checkpoint section.
+2026-12-22T13:56:16.018Z cycle 17: finding marker:fixture/queue/config.md:3 TODO write the config section.
+2026-12-22T13:56:16.018Z cycle 17: finding marker:fixture/queue/demo.md:3 TODO write the demo section.
+2026-12-22T13:56:16.018Z cycle 17: finding marker:fixture/queue/faq.md:3 TODO write the faq section.
+2026-12-22T13:56:16.018Z cycle 17: finding marker:fixture/queue/install.md:3 TODO write the install section.
+2026-12-22T13:56:16.018Z cycle 17: finding marker:fixture/queue/report.md:3 TODO write the report section.
+2026-12-22T13:56:16.018Z cycle 17: finding marker:fixture/queue/sonar.md:3 TODO write the sonar section.
+2026-12-22T13:56:16.018Z cycle 17: finding marker:fixture/queue2/alpha.md:3 TODO write the alpha section.
+2026-12-22T13:56:16.018Z cycle 17: finding marker:fixture/queue2/bravo.md:3 TODO write the bravo section.
+2026-12-22T13:56:16.018Z cycle 17: finding marker:fixture/queue2/charlie.md:3 TODO write the charlie section.
+2026-12-22T13:56:16.018Z cycle 17: finding marker:fixture/queue2/delta.md:3 TODO write the delta section.
+2026-12-22T13:56:16.018Z cycle 17: finding marker:fixture/queue2/echo.md:3 TODO write the echo section.
+2026-12-22T13:56:16.018Z cycle 17: finding marker:fixture/queue2/foxtrot.md:3 TODO write the foxtrot section.
+2026-12-22T13:56:16.018Z cycle 17: finding marker:fixture/queue2/golf.md:3 TODO write the golf section.
+2026-12-22T13:56:16.018Z cycle 17: finding marker:fixture/queue2/hotel.md:3 TODO write the hotel section.
+2026-12-22T13:56:35.761Z scanner-model: Many TODO sections are missing, yet sonar gate is OK with zero open issues.
+2026-12-22T13:56:35.761Z cycle 17: fixer no new safe fix to attempt
+2026-12-22T13:56:35.845Z gatekeeper: tests passed
+2026-12-22T13:56:36.376Z cycle 17: gatekeeper merge ALLOWED, human merges (tests pass, sonar gate OK)
+2026-12-22T13:56:36.377Z wait: 1179s until next cycle (waiting, not work)
+2026-12-22T14:16:15.562Z cycle 18: scanner starting
+2026-12-22T14:16:16.108Z cycle 18: scanner found 17 doc findings; sonar gate OK; open sonar issues 0
+2026-12-22T14:16:16.108Z cycle 18: finding marker:fixture/docs.md:7 TODO write the setup steps.
+2026-12-22T14:16:16.108Z cycle 18: finding marker:fixture/queue/agents.md:3 TODO write the agents section.
+2026-12-22T14:16:16.108Z cycle 18: finding marker:fixture/queue/checkpoint.md:3 TODO write the checkpoint section.
+2026-12-22T14:16:16.108Z cycle 18: finding marker:fixture/queue/config.md:3 TODO write the config section.
+2026-12-22T14:16:16.108Z cycle 18: finding marker:fixture/queue/demo.md:3 TODO write the demo section.
+2026-12-22T14:16:16.108Z cycle 18: finding marker:fixture/queue/faq.md:3 TODO write the faq section.
+2026-12-22T14:16:16.108Z cycle 18: finding marker:fixture/queue/install.md:3 TODO write the install section.
+2026-12-22T14:16:16.108Z cycle 18: finding marker:fixture/queue/report.md:3 TODO write the report section.
+2026-12-22T14:16:16.108Z cycle 18: finding marker:fixture/queue/sonar.md:3 TODO write the sonar section.
+2026-12-22T14:16:16.108Z cycle 18: finding marker:fixture/queue2/alpha.md:3 TODO write the alpha section.
+2026-12-22T14:16:16.108Z cycle 18: finding marker:fixture/queue2/bravo.md:3 TODO write the bravo section.
+2026-12-22T14:16:16.108Z cycle 18: finding marker:fixture/queue2/charlie.md:3 TODO write the charlie section.
+2026-12-22T14:16:16.108Z cycle 18: finding marker:fixture/queue2/delta.md:3 TODO write the delta section.
+2026-12-22T14:16:16.108Z cycle 18: finding marker:fixture/queue2/echo.md:3 TODO write the echo section.
+2026-12-22T14:16:16.108Z cycle 18: finding marker:fixture/queue2/foxtrot.md:3 TODO write the foxtrot section.
+2026-12-22T14:16:16.108Z cycle 18: finding marker:fixture/queue2/golf.md:3 TODO write the golf section.
+2026-12-22T14:16:16.108Z cycle 18: finding marker:fixture/queue2/hotel.md:3 TODO write the hotel section.
+2026-12-22T14:16:30.451Z scanner-model: Pending documentation sections exist, yet code quality meets sonar standards.
+2026-12-22T14:16:30.452Z cycle 18: fixer no new safe fix to attempt
+2026-12-22T14:16:30.561Z gatekeeper: tests passed
+2026-12-22T14:16:31.131Z cycle 18: gatekeeper merge ALLOWED, human merges (tests pass, sonar gate OK)
+2026-12-22T14:16:31.132Z wait: 1183s until next cycle (waiting, not work)
+2026-12-22T14:36:14.376Z finish: run daytime-20261222 cycles 18 report reports/morning-report.md
