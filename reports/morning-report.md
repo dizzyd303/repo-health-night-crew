@@ -1,12 +1,12 @@
 # Morning Report
 
-Run: daytime-20261222
-Started: 2026-12-22T08:36:14.275Z
-Finished: 2026-12-22T14:36:14.375Z
+Run: run4-20261222
+Started: 2026-12-22T15:30:27.123Z
+Finished: 2026-12-22T21:30:27.226Z
 Restarts resumed: 0
 
 ## Summary
-- Cycles completed: 18
+- Cycles completed: 16
 - Fixes verified: 8
 - Fixes blocked or held: 0
 - SonarQube gate (last cycle): OK
@@ -15,14 +15,14 @@ Restarts resumed: 0
 - Merge allowed: yes, human merges
 
 ## Fixed
-- brokenLink:fixture/queue2/alpha.md:./alpha-page.md: link resolved after Tirion
-- brokenLink:fixture/queue2/bravo.md:./bravo-page.md: link resolved after Tirion
-- brokenLink:fixture/queue2/charlie.md:./charlie-page.md: link resolved after Tirion
-- brokenLink:fixture/queue2/delta.md:./delta-page.md: link resolved after Tirion
-- brokenLink:fixture/queue2/echo.md:./echo-page.md: link resolved after Tirion
-- brokenLink:fixture/queue2/foxtrot.md:./foxtrot-page.md: link resolved after Tirion
-- brokenLink:fixture/queue2/golf.md:./golf-page.md: link resolved after Tirion
-- brokenLink:fixture/queue2/hotel.md:./hotel-page.md: link resolved after Tirion
+- brokenLink:fixture/queue3/india.md:./india-page.md: link resolved after Tirion
+- brokenLink:fixture/queue3/juliet.md:./juliet-page.md: link resolved after Tirion
+- brokenLink:fixture/queue3/kilo.md:./kilo-page.md: link resolved after Tirion
+- brokenLink:fixture/queue3/lima.md:./lima-page.md: link resolved after Tirion
+- brokenLink:fixture/queue3/mike.md:./mike-page.md: link resolved after Tirion
+- brokenLink:fixture/queue3/november.md:./november-page.md: link resolved after Tirion
+- brokenLink:fixture/queue3/oscar.md:./oscar-page.md: link resolved after Tirion
+- brokenLink:fixture/queue3/papa.md:./papa-page.md: link resolved after Tirion
 
 ## Blocked, needs a human
 - None
@@ -43,5 +43,13 @@ Restarts resumed: 0
 - Open finding: TODO write the foxtrot section.
 - Open finding: TODO write the golf section.
 - Open finding: TODO write the hotel section.
+- Open finding: TODO write the india section.
+- Open finding: TODO write the juliet section.
+- Open finding: TODO write the kilo section.
+- Open finding: TODO write the lima section.
+- Open finding: TODO write the mike section.
+- Open finding: TODO write the november section.
+- Open finding: TODO write the oscar section.
+- Open finding: TODO write the papa section.
 
 Nothing was merged or pushed by the crew. A human reviews and merges.
