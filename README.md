@@ -7,7 +7,7 @@ SonarQube Cloud project: https://sonarqube.us/summary/overall?id=dizzyd303_repo-
 ## The crew
 
 - Scanner finds broken relative links and TODO/FIXME markers in the docs fixture and README, reads SonarQube open issues and quality gate status through the API, and makes one sparse Omega model call per cycle to classify the batch.
-- Fixer hands one safe docs or link fix at a time to Tirion headless (`tirion --prompt`, build mode, workspace access), then verifies by rescanning. A git diff allowlist rejects any fix that touches files outside `fixture/**/*.md`, and it never pushes. It only runs when `ENABLE_TIRION_FIX=1`.
+- Fixer hands one safe docs or link fix at a time to Tirion headless (`tirion --prompt`, build mode, workspace access), then verifies by rescanning. A content-hash snapshot allowlist rejects and reverts any fix that touches files outside `fixture/**/*.md` (including ignored files like `.env`), latches the violation across runs until a human clears it with `--clear-violation`, and it never pushes. It only runs when `ENABLE_TIRION_FIX=1`.
 - Gatekeeper runs the test suite, reads the SonarQube gate again, and records merge allowed only when tests pass and the gate is green. Blocked is a normal, honest outcome with the reason logged.
 
 Deterministic code does the work between model calls. The model is `nvidia/nemotron-3.5-lightning-30b-a3b` on NVIDIA's OpenAI-compatible endpoint for both Tirion (custom provider write-in) and Omega (library route, model string `nvidia:nvidia/nemotron-3.5-lightning-30b-a3b`).

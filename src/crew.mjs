@@ -18,13 +18,14 @@ export const SONAR_PROJECT = process.env.SONAR_PROJECT || "dizzyd303_repo-health
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 export function parseArgs(argv) {
-  const args = { durationMinutes: 360, cycleMinutes: 20, runId: null, reportOnly: false };
+  const args = { durationMinutes: 360, cycleMinutes: 20, runId: null, reportOnly: false, clearViolation: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--duration-minutes") args.durationMinutes = Number(argv[++i]);
     else if (a === "--cycle-minutes") args.cycleMinutes = Number(argv[++i]);
     else if (a === "--run-id") args.runId = String(argv[++i] || "").replace(/[^A-Za-z0-9._-]/g, "-").replace(/^\.+/, "") || null;
     else if (a === "--report-only") args.reportOnly = true;
+    else if (a === "--clear-violation") args.clearViolation = true;
   }
   if (!Number.isFinite(args.durationMinutes) || args.durationMinutes <= 0) args.durationMinutes = 360;
   if (!Number.isFinite(args.cycleMinutes) || args.cycleMinutes <= 0) args.cycleMinutes = 20;
@@ -170,15 +171,23 @@ export function tirionFix(log, root, issue) {
   const gitBin = process.env.GIT_BIN || (fs.existsSync("/usr/bin/git") ? "/usr/bin/git" : "git");
   const git = (argv) => spawnSync(gitBin, argv, { cwd: root, encoding: "utf8", timeout: 30000 });
   const snapshot = () => {
-    const r = git(["ls-files", "-co", "--exclude-standard"]);
-    if (r.error || r.status !== 0) return null;
+    const probe = git(["rev-parse", "--git-dir"]);
+    if (probe.error || probe.status !== 0) return null;
+    const skipDirs = new Set(["node_modules", "state", "runs", "reports", ".git"]);
     const map = new Map();
-    for (const f of String(r.stdout || "").split("\n").filter(Boolean)) {
-      if (f.startsWith("fixture/") && f.endsWith(".md")) continue;
-      if (f.startsWith("runs/") || f.startsWith("reports/") || f.startsWith("state/")) continue;
-      try { map.set(f, crypto.createHash("sha256").update(fs.readFileSync(path.join(root, f))).digest("hex")); }
-      catch { map.set(f, null); }
-    }
+    const walk = (dir, rel) => {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        const r = rel ? `${rel}/${entry.name}` : entry.name;
+        if (entry.isDirectory()) { if (!skipDirs.has(entry.name)) walk(full, r); continue; }
+        if (r.startsWith("fixture/") && r.endsWith(".md")) continue;
+        try {
+          const bytes = fs.readFileSync(full);
+          map.set(r, { hash: crypto.createHash("sha256").update(bytes).digest("hex"), bytes: bytes.length <= 5_000_000 ? bytes : null });
+        } catch { map.set(r, { hash: null, bytes: null }); }
+      }
+    };
+    try { walk(root, ""); } catch { return null; }
     return map;
   };
   const before = snapshot();
@@ -202,13 +211,14 @@ export function tirionFix(log, root, issue) {
     log.line("fixer: allowlist check failed, git unavailable, fix rejected fail-closed");
     return { attempted: true, fixed: false, violation: true, reason: "allowlist check failed, git unavailable" };
   }
-  const outside = [...new Set([...before.keys(), ...after.keys()])].filter((f) => before.get(f) !== after.get(f));
+  const outside = [...new Set([...before.keys(), ...after.keys()])].filter((f) => before.get(f)?.hash !== after.get(f)?.hash);
   if (outside.length) {
     log.line(`fixer: Tirion touched files outside fixture allowlist, reverting: ${outside.join(", ")}`);
     for (const f of outside) {
       git(["reset", "-q", "HEAD", "--", f]);
-      const tracked = git(["cat-file", "-e", `HEAD:${f}`]);
-      if (!tracked.error && tracked.status === 0) git(["checkout", "--", f]);
+      const orig = before.get(f);
+      if (orig && orig.bytes) { fs.mkdirSync(path.dirname(path.join(root, f)), { recursive: true }); fs.writeFileSync(path.join(root, f), orig.bytes); }
+      else if (orig) git(["checkout", "--", f]);
       else fs.rmSync(path.join(root, f), { force: true });
     }
   }
@@ -278,7 +288,9 @@ export async function nightRun(args, root = ROOT) {
     state.restartsResumed = (state.restartsResumed || 0) + 1;
     log.line(`resume: run ${runId} restart ${state.restartsResumed}, completed steps kept: ${Object.keys(state.completedSteps).length}`);
   } else {
-    state = { runId, startedAt: stamp(), finishedAt: null, restartsResumed: 0, completedSteps: {}, cycles: [], fixes: [] };
+    const priorViolation = Boolean(state?.allowlistViolation) && !args.clearViolation;
+    state = { runId, startedAt: stamp(), finishedAt: null, restartsResumed: 0, completedSteps: {}, cycles: [], fixes: [], allowlistViolation: priorViolation };
+    if (priorViolation) log.line("resume: allowlist violation latched from a prior run, merge stays blocked until a human clears it with --clear-violation");
     log.line(`start: run ${runId} duration ${args.durationMinutes}min cycle ${args.cycleMinutes}min model ${MODEL_ID}`);
   }
   saveCheckpoint(root, state);
