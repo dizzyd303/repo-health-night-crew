@@ -78,7 +78,7 @@ test("corrupt checkpoint is backed up, not silently reset", () => {
   const root = tempRoot();
   fs.mkdirSync(path.join(root, "state"), { recursive: true });
   fs.writeFileSync(path.join(root, "state", "checkpoint.json"), "{not json");
-  assert.equal(loadCheckpoint(root), null);
+  assert.equal(loadCheckpoint(root).allowlistViolation, true);
   assert.equal(fs.readdirSync(path.join(root, "state")).some((f) => f.includes(".corrupt-")), true);
 });
 
@@ -191,4 +191,14 @@ test("nightRun latch carries across runs and clears on resume flag", async () =>
     for (const [k, val] of Object.entries(saved)) { if (val === undefined) delete process.env[k]; else process.env[k] = val; }
     fs.rmSync(root, { recursive: true, force: true });
   }
+});
+
+test("fixer verification rejects deleting the source doc", () => {
+  const root = tempRoot();
+  fs.writeFileSync(path.join(root, "fixture", "docs.md"), "# Docs\n\nKeep this line.\n\nSee [missing](./missing-page.md).\n");
+  gitRepo(root);
+  const fake = fakeTirion(root, "#!/bin/sh\nrm fixture/docs.md\n");
+  const result = withFixerEnv(fake, () => tirionFix({ line: () => {} }, root, { id: "brokenLink:fixture/docs.md:./missing-page.md", file: "fixture/docs.md", target: "./missing-page.md" }));
+  assert.equal(result.fixed, false);
+  fs.rmSync(root, { recursive: true, force: true });
 });

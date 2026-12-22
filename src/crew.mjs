@@ -49,13 +49,16 @@ export function checkpointPath(root) { return path.join(root, "state", "checkpoi
 export function loadCheckpoint(root, log = null) {
   const file = checkpointPath(root);
   if (!fs.existsSync(file)) return null;
-  try { return JSON.parse(fs.readFileSync(file, "utf8")); }
-  catch (err) {
+  try {
+    const state = JSON.parse(fs.readFileSync(file, "utf8"));
+    if (!state || typeof state.runId !== "string" || !Array.isArray(state.cycles) || !Array.isArray(state.fixes) || typeof state.completedSteps !== "object") throw new Error("checkpoint schema invalid");
+    return state;
+  } catch (err) {
     const backup = `${file}.corrupt-${Date.now()}`;
     try { fs.renameSync(file, backup); } catch { /* keep original if rename fails */ }
     const msg = `checkpoint: corrupt checkpoint backed up to ${path.basename(backup)} (${err.message})`;
     if (log) log.line(msg); else console.error(msg);
-    return null;
+    return { runId: "corrupt-checkpoint", startedAt: stamp(), finishedAt: stamp(), restartsResumed: 0, completedSteps: {}, cycles: [], fixes: [], allowlistViolation: true };
   }
 }
 
@@ -87,13 +90,13 @@ export function scanDocs(root) {
     const rel = path.relative(root, file);
     const content = fs.readFileSync(file, "utf8");
     content.split("\n").forEach((lineText, idx) => {
-      if (/\b(TODO|FIXME)\b/.test(lineText) && !lineText.includes("TODO/FIXME")) {
+      if (/\b(TODO|FIXME)\b/.test(lineText)) {
         issues.push({ id: `marker:${rel}:${idx + 1}`, type: "marker", file: rel, line: idx + 1, message: lineText.trim().slice(0, 120) });
       }
     });
-    for (const match of content.matchAll(/\]\(([^)\s]+)\)/g)) {
+    for (const match of content.matchAll(/\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g)) {
       const target = match[1];
-      if (/^(https?:|mailto:|#)/.test(target)) continue;
+      if (/^(https?:|mailto:|tel:|#)/.test(target)) continue;
       let clean; try { clean = decodeURIComponent(target.split("#")[0]); } catch { clean = target.split("#")[0]; }
       if (!clean) continue;
       const resolved = path.resolve(path.dirname(file), clean);
@@ -144,10 +147,11 @@ async function omegaClassify(log, issues, sonar) {
   try {
     const { runAgent } = await import("@future-agi/omega-core");
     const prompt = `Classify these repo health findings in one short sentence. Findings: ${JSON.stringify(issues.map((i) => i.message))}. Sonar gate: ${sonar.gate}, open Sonar issues: ${sonar.openIssues}.`;
+    let timer;
     const result = await Promise.race([
       runAgent({ name: "Scanner", instructions: "You are the Scanner seat of a repo health night crew. Answer in one short sentence, plain words.", model: OMEGA_MODEL }, prompt),
-      new Promise((_, reject) => setTimeout(() => reject(new Error("model timeout 60s")), 60000)),
-    ]);
+      new Promise((_, reject) => { timer = setTimeout(() => reject(new Error("model timeout 60s")), 60000); }),
+    ]).finally(() => clearTimeout(timer));
     const text = String(result.content || "").trim().slice(0, 300);
     log.line(`scanner-model: ${text || "(empty reply)"}`);
     return text;
@@ -168,13 +172,13 @@ export function tirionFix(log, root, issue) {
   const snapshot = () => {
     const probe = git(["rev-parse", "--git-dir"]);
     if (probe.error || probe.status !== 0) return null;
-    const skipDirs = new Set(["node_modules", "state", "runs", "reports", ".git"]);
+    const skipTop = new Set(["node_modules", "state", "runs", "reports", ".git"]);
     const map = new Map();
     const walk = (dir, rel) => {
       for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
         const full = path.join(dir, entry.name);
         const r = rel ? `${rel}/${entry.name}` : entry.name;
-        if (entry.isDirectory()) { if (!skipDirs.has(entry.name)) walk(full, r); continue; }
+        if (entry.isDirectory()) { if (!(rel === "" && skipTop.has(entry.name))) walk(full, r); continue; }
         if (r.startsWith("fixture/") && r.endsWith(".md")) continue;
         try {
           const bytes = fs.readFileSync(full);
@@ -183,9 +187,14 @@ export function tirionFix(log, root, issue) {
       }
     };
     try { walk(root, ""); } catch { return null; }
+    for (const f of [".git/config", ...fs.existsSync(path.join(root, ".git", "hooks")) ? fs.readdirSync(path.join(root, ".git", "hooks")).map((h) => `.git/hooks/${h}`) : []]) {
+      try { const bytes = fs.readFileSync(path.join(root, f)); map.set(f, { hash: crypto.createHash("sha256").update(bytes).digest("hex"), bytes }); } catch { /* absent */ }
+    }
     return map;
   };
   const before = snapshot();
+  const headBefore = git(["rev-parse", "HEAD"]).stdout?.trim();
+  const fixtureBefore = new Map(walkMarkdown(path.join(root, "fixture")).map((f) => [path.relative(root, f), fs.readFileSync(f, "utf8")]));
   const prompt = `Fix only this broken relative link: ${issue.target} in ${issue.file}. Either correct the link to an existing file or create the missing target page with a one-line heading. Do not edit any other file. Reply with a one-sentence summary.`;
   log.line(`fixer: handing ${issue.id} to Tirion`);
   const tirionBin = process.env.TIRION_BIN || path.join(os.homedir(), ".local", "bin", "tirion");
@@ -197,7 +206,7 @@ export function tirionFix(log, root, issue) {
     "--prompt", prompt,
   ], {
     cwd: root, encoding: "utf8", timeout: 240000,
-    env: { ...process.env, OPENAI_COMPATIBLE_BASE_URL: "https://integrate.api.nvidia.com/v1" },
+    env: { PATH: process.env.PATH, HOME: os.homedir(), NVIDIA_API_KEY: process.env.NVIDIA_API_KEY, OPENAI_COMPATIBLE_BASE_URL: "https://integrate.api.nvidia.com/v1" },
   });
   const tail = `${run.stdout || ""}\n${run.stderr || ""}`.trim().split("\n").slice(-3).join(" | ");
   log.line(`fixer: tirion exit ${run.status} ${tail.slice(0, 300)}`);
@@ -212,14 +221,42 @@ export function tirionFix(log, root, issue) {
     for (const f of outside) {
       git(["reset", "-q", "HEAD", "--", f]);
       const orig = before.get(f);
-      if (orig && orig.bytes) { fs.mkdirSync(path.dirname(path.join(root, f)), { recursive: true }); fs.writeFileSync(path.join(root, f), orig.bytes); }
+      const full = path.join(root, f);
+      try { if (fs.lstatSync(full).isSymbolicLink() || fs.lstatSync(full).isDirectory()) fs.rmSync(full, { recursive: true, force: true }); } catch { /* absent */ }
+      if (orig && orig.bytes) { fs.mkdirSync(path.dirname(full), { recursive: true }); fs.writeFileSync(full, orig.bytes); }
       else if (orig) git(["checkout", "--", f]);
-      else fs.rmSync(path.join(root, f), { force: true });
+      else fs.rmSync(full, { force: true });
     }
   }
+  const headAfter = git(["rev-parse", "HEAD"]).stdout?.trim();
+  let violation = outside.length > 0;
+  if (headBefore && headAfter && headBefore !== headAfter) {
+    log.line("fixer: Tirion moved HEAD, restoring prior commit");
+    git(["update-ref", "HEAD", headBefore]);
+    git(["reset", "-q", "--mixed", "HEAD"]);
+    violation = true;
+  }
+  // Verification contract: source doc survives with its non-link lines,
+  // target is a regular file inside fixture/, no other fixture file changed.
+  const targetRel = path.relative(root, path.resolve(path.dirname(path.join(root, issue.file)), issue.target.split("#")[0]));
+  const fixtureAfter = new Map(walkMarkdown(path.join(root, "fixture")).map((f) => [path.relative(root, f), f]));
+  const allowedChanged = new Set([issue.file, targetRel]);
+  const fixtureBad = [...fixtureBefore.keys()].filter((f) => !fixtureAfter.has(f))
+    .concat([...fixtureAfter.keys()].filter((f) => !allowedChanged.has(f) && fixtureBefore.get(f) !== fs.readFileSync(fixtureAfter.get(f), "utf8")));
+  let targetOk = false;
+  try {
+    const st = fs.lstatSync(path.join(root, targetRel));
+    targetOk = st.isFile() && !st.isSymbolicLink() && targetRel.startsWith("fixture/");
+  } catch { targetOk = false; }
+  const sourceBefore = fixtureBefore.get(issue.file) || "";
+  const sourceAfter = fixtureAfter.has(issue.file) ? fs.readFileSync(fixtureAfter.get(issue.file), "utf8") : "";
+  const keptLines = sourceBefore.split("\n").filter((l) => l.trim() && !l.includes(issue.target));
+  const sourceOk = keptLines.every((l) => sourceAfter.includes(l));
   const stillBroken = scanDocs(root).some((i) => i.id === issue.id);
-  const fixed = !stillBroken && outside.length === 0;
-  return { attempted: true, fixed, violation: outside.length > 0, reason: outside.length ? `touched outside fixture allowlist, reverted: ${outside.join(", ")}` : stillBroken ? "link still broken after Tirion" : "link resolved after Tirion" };
+  const verified = !stillBroken && targetOk && sourceOk && fixtureBad.length === 0;
+  if (!verified && !stillBroken) log.line(`fixer: verification contract failed (targetOk=${targetOk} sourceOk=${sourceOk} fixtureChanged=${fixtureBad.join(",") || "none"})`);
+  const fixed = verified && !violation;
+  return { attempted: true, fixed, violation, reason: violation ? "touched outside fixture allowlist or moved HEAD, reverted" : verified ? "link resolved after Tirion, verification contract passed" : "fix did not pass verification contract" };
 }
 
 function runTests(log, root) {
@@ -280,6 +317,11 @@ export async function nightRun(args, root = ROOT) {
   const log = new RunLog(root, runId);
   let state = loadCheckpoint(root, log);
   if (state && state.runId === runId && !state.finishedAt) {
+    if (state.fixInProgress) {
+      state.allowlistViolation = true;
+      log.line(`resume: fix was in progress at crash (${state.fixInProgress}), violation latched`);
+      state.fixInProgress = null;
+    }
     if (args.clearViolation && state.allowlistViolation) {
       state.allowlistViolation = false;
       log.line("resume: allowlist violation cleared by human");
@@ -314,7 +356,10 @@ export async function nightRun(args, root = ROOT) {
     let allowlistViolation = false;
     const fixable = issues.find((i) => i.type === "brokenLink" && i.file.startsWith("fixture/") && attempts(i.id) < 2);
     if (fixable) {
+      state.fixInProgress = fixable.id;
+      saveCheckpoint(root, state);
       const result = tirionFix(log, root, fixable);
+      state.fixInProgress = null;
       allowlistViolation = Boolean(result.violation);
       if (allowlistViolation) state.allowlistViolation = true;
       if (result.attempted) state.fixes.push({ issueId: fixable.id, at: stamp(), ...result });
