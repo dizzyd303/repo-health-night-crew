@@ -1,0 +1,149 @@
+2026-12-21T19:55:44.797Z start: run night-20261221 duration 360min cycle 20min model nvidia/nemotron-3.5-lightning-30b-a3b
+2026-12-21T19:55:44.798Z cycle 1: scanner starting
+2026-12-21T19:55:45.376Z cycle 1: scanner found 2 doc findings; sonar gate OK; open sonar issues 0
+2026-12-21T19:55:45.376Z cycle 1: finding marker:fixture/docs.md:7 TODO write the setup steps.
+2026-12-21T19:55:45.376Z cycle 1: finding brokenLink:fixture/docs.md:./missing-page.md Broken relative link ./missing-page.md in fixture/docs.md
+2026-12-21T19:56:01.508Z scanner-model: Minor open items and a broken link exist, but the sonar gate passes clean.
+2026-12-21T19:56:01.508Z fixer: handing brokenLink:fixture/docs.md:./missing-page.md to Tirion
+2026-12-21T19:56:16.187Z fixer: tirion exit 0 tool: shell, echo "Done" | tool: read_slice, /home/spyda573/repo-health-night-crew/fixture/docs.md | tirion: completed in 14s, 6 tool calls, 4 files, nvidia/nemotron-3.5-lightning-30b-a3b, 74,923 input and 951 output tokens, session sess_5aff8a1c914f259e
+2026-12-21T19:56:16.188Z cycle 1: fixer verified fix for brokenLink:fixture/docs.md:./missing-page.md (link resolved after Tirion)
+2026-12-21T19:56:16.276Z gatekeeper: tests passed
+2026-12-21T19:56:16.860Z cycle 1: gatekeeper merge ALLOWED, human merges (tests pass, sonar gate OK)
+2026-12-21T19:56:16.860Z wait: 1168s until next cycle (waiting, not work)
+2026-12-21T20:15:44.899Z cycle 2: scanner starting
+2026-12-21T20:15:45.503Z cycle 2: scanner found 1 doc findings; sonar gate OK; open sonar issues 0
+2026-12-21T20:15:45.503Z cycle 2: finding marker:fixture/docs.md:7 TODO write the setup steps.
+2026-12-21T20:15:58.303Z scanner-model: TODO found; Sonar OK, no open issues.
+2026-12-21T20:15:58.303Z cycle 2: fixer no new safe fix to attempt
+2026-12-21T20:15:58.388Z gatekeeper: tests passed
+2026-12-21T20:15:59.107Z cycle 2: gatekeeper merge ALLOWED, human merges (tests pass, sonar gate OK)
+2026-12-21T20:15:59.108Z wait: 1186s until next cycle (waiting, not work)
+2026-12-21T20:35:44.999Z cycle 3: scanner starting
+2026-12-21T20:35:45.740Z cycle 3: scanner found 1 doc findings; sonar gate OK; open sonar issues 0
+2026-12-21T20:35:45.740Z cycle 3: finding marker:fixture/docs.md:7 TODO write the setup steps.
+2026-12-21T20:35:54.580Z scanner-model: Repo is healthy: Sonar OK, no issues, but a TODO for setup steps remains.
+2026-12-21T20:35:54.580Z cycle 3: fixer no new safe fix to attempt
+2026-12-21T20:35:54.663Z gatekeeper: tests passed
+2026-12-21T20:35:55.189Z cycle 3: gatekeeper merge ALLOWED, human merges (tests pass, sonar gate OK)
+2026-12-21T20:35:55.189Z wait: 1190s until next cycle (waiting, not work)
+2026-12-21T20:55:45.098Z cycle 4: scanner starting
+2026-12-21T20:55:45.671Z cycle 4: scanner found 1 doc findings; sonar gate OK; open sonar issues 0
+2026-12-21T20:55:45.671Z cycle 4: finding marker:fixture/docs.md:7 TODO write the setup steps.
+2026-12-21T20:55:50.223Z scanner-model: Minor TODO noted, Sonar gate OK and zero open issues.
+2026-12-21T20:55:50.224Z cycle 4: fixer no new safe fix to attempt
+2026-12-21T20:55:50.310Z gatekeeper: tests passed
+2026-12-21T20:55:50.893Z cycle 4: gatekeeper merge ALLOWED, human merges (tests pass, sonar gate OK)
+2026-12-21T20:55:50.893Z wait: 1194s until next cycle (waiting, not work)
+2026-12-21T21:15:45.199Z cycle 5: scanner starting
+2026-12-21T21:15:45.846Z cycle 5: scanner found 1 doc findings; sonar gate OK; open sonar issues 0
+2026-12-21T21:15:45.846Z cycle 5: finding marker:fixture/docs.md:7 TODO write the setup steps.
+2026-12-21T21:15:53.945Z scanner-model: Repository is healthy with one pending setup task.
+2026-12-21T21:15:53.945Z cycle 5: fixer no new safe fix to attempt
+2026-12-21T21:15:54.027Z gatekeeper: tests passed
+2026-12-21T21:15:54.577Z cycle 5: gatekeeper merge ALLOWED, human merges (tests pass, sonar gate OK)
+2026-12-21T21:15:54.577Z wait: 1191s until next cycle (waiting, not work)
+2026-12-21T21:35:45.299Z cycle 6: scanner starting
+2026-12-21T21:35:45.941Z cycle 6: scanner found 1 doc findings; sonar gate OK; open sonar issues 0
+2026-12-21T21:35:45.941Z cycle 6: finding marker:fixture/docs.md:7 TODO write the setup steps.
+2026-12-21T21:35:54.460Z scanner-model: A TODO exists, but the Sonar gate passes with no open issues.
+2026-12-21T21:35:54.462Z cycle 6: fixer no new safe fix to attempt
+2026-12-21T21:35:54.550Z gatekeeper: tests passed
+2026-12-21T21:35:55.064Z cycle 6: gatekeeper merge ALLOWED, human merges (tests pass, sonar gate OK)
+2026-12-21T21:35:55.064Z wait: 1190s until next cycle (waiting, not work)
+2026-12-21T21:55:45.400Z cycle 7: scanner starting
+2026-12-21T21:55:46.005Z cycle 7: scanner found 1 doc findings; sonar gate OK; open sonar issues 0
+2026-12-21T21:55:46.006Z cycle 7: finding marker:fixture/docs.md:7 TODO write the setup steps.
+2026-12-21T21:55:53.413Z scanner-model: Repo health is good: gate OK, zero issues, one pending setup task.
+2026-12-21T21:55:53.413Z cycle 7: fixer no new safe fix to attempt
+2026-12-21T21:55:53.497Z gatekeeper: tests passed
+2026-12-21T21:55:54.076Z cycle 7: gatekeeper merge ALLOWED, human merges (tests pass, sonar gate OK)
+2026-12-21T21:55:54.076Z wait: 1191s until next cycle (waiting, not work)
+2026-12-21T22:15:45.500Z cycle 8: scanner starting
+2026-12-21T22:15:46.179Z cycle 8: scanner found 1 doc findings; sonar gate OK; open sonar issues 0
+2026-12-21T22:15:46.179Z cycle 8: finding marker:fixture/docs.md:7 TODO write the setup steps.
+2026-12-21T22:15:51.708Z scanner-model: Repository is healthy with one minor setup documentation TODO.
+2026-12-21T22:15:51.708Z cycle 8: fixer no new safe fix to attempt
+2026-12-21T22:15:51.789Z gatekeeper: tests passed
+2026-12-21T22:15:52.526Z cycle 8: gatekeeper merge ALLOWED, human merges (tests pass, sonar gate OK)
+2026-12-21T22:15:52.527Z wait: 1193s until next cycle (waiting, not work)
+2026-12-21T22:35:45.580Z cycle 9: scanner starting
+2026-12-21T22:35:46.355Z cycle 9: scanner found 1 doc findings; sonar gate OK; open sonar issues 0
+2026-12-21T22:35:46.355Z cycle 9: finding marker:fixture/docs.md:7 TODO write the setup steps.
+2026-12-21T22:35:53.341Z scanner-model: Pending setup TODO, but Sonar gate passes with zero issues.
+2026-12-21T22:35:53.341Z cycle 9: fixer no new safe fix to attempt
+2026-12-21T22:35:53.480Z gatekeeper: tests passed
+2026-12-21T22:35:54.131Z cycle 9: gatekeeper merge ALLOWED, human merges (tests pass, sonar gate OK)
+2026-12-21T22:35:54.132Z wait: 1191s until next cycle (waiting, not work)
+2026-12-21T22:55:45.645Z cycle 10: scanner starting
+2026-12-21T22:55:46.381Z cycle 10: scanner found 1 doc findings; sonar gate OK; open sonar issues 0
+2026-12-21T22:55:46.382Z cycle 10: finding marker:fixture/docs.md:7 TODO write the setup steps.
+2026-12-21T22:55:54.806Z scanner-model: Sonar gate OK, zero open issues, pending a TODO to write setup steps.
+2026-12-21T22:55:54.807Z cycle 10: fixer no new safe fix to attempt
+2026-12-21T22:55:54.952Z gatekeeper: tests passed
+2026-12-21T22:55:55.506Z cycle 10: gatekeeper merge ALLOWED, human merges (tests pass, sonar gate OK)
+2026-12-21T22:55:55.507Z wait: 1190s until next cycle (waiting, not work)
+2026-12-21T23:15:45.745Z cycle 11: scanner starting
+2026-12-21T23:15:46.346Z cycle 11: scanner found 1 doc findings; sonar gate OK; open sonar issues 0
+2026-12-21T23:15:46.346Z cycle 11: finding marker:fixture/docs.md:7 TODO write the setup steps.
+2026-12-21T23:15:52.763Z scanner-model: A setup TODO exists but Sonar gate passes with zero open issues.
+2026-12-21T23:15:52.763Z cycle 11: fixer no new safe fix to attempt
+2026-12-21T23:15:52.871Z gatekeeper: tests passed
+2026-12-21T23:15:53.418Z cycle 11: gatekeeper merge ALLOWED, human merges (tests pass, sonar gate OK)
+2026-12-21T23:15:53.421Z wait: 1192s until next cycle (waiting, not work)
+2026-12-21T23:35:45.850Z cycle 12: scanner starting
+2026-12-21T23:35:46.522Z cycle 12: scanner found 1 doc findings; sonar gate OK; open sonar issues 0
+2026-12-21T23:35:46.522Z cycle 12: finding marker:fixture/docs.md:7 TODO write the setup steps.
+2026-12-21T23:35:53.466Z scanner-model: Repo is healthy with a pending setup task.
+2026-12-21T23:35:53.467Z cycle 12: fixer no new safe fix to attempt
+2026-12-21T23:35:53.841Z gatekeeper: tests passed
+2026-12-21T23:35:54.430Z cycle 12: gatekeeper merge ALLOWED, human merges (tests pass, sonar gate OK)
+2026-12-21T23:35:54.432Z wait: 1191s until next cycle (waiting, not work)
+2026-12-21T23:55:45.975Z cycle 13: scanner starting
+2026-12-21T23:55:46.994Z cycle 13: scanner found 1 doc findings; sonar gate OK; open sonar issues 0
+2026-12-21T23:55:46.994Z cycle 13: finding marker:fixture/docs.md:7 TODO write the setup steps.
+2026-12-21T23:55:50.693Z scanner-model: Repo health: one TODO for setup, Sonar gate OK, zero open issues.
+2026-12-21T23:55:50.694Z cycle 13: fixer no new safe fix to attempt
+2026-12-21T23:55:50.982Z gatekeeper: tests passed
+2026-12-21T23:55:51.370Z cycle 13: gatekeeper merge ALLOWED, human merges (tests pass, sonar gate OK)
+2026-12-21T23:55:51.371Z wait: 1195s until next cycle (waiting, not work)
+2026-12-22T00:15:46.074Z cycle 14: scanner starting
+2026-12-22T00:15:46.629Z cycle 14: scanner found 1 doc findings; sonar gate OK; open sonar issues 0
+2026-12-22T00:15:46.630Z cycle 14: finding marker:fixture/docs.md:7 TODO write the setup steps.
+2026-12-22T00:15:53.182Z scanner-model: The repo is Sonar-clean, though a setup steps TODO remains.
+2026-12-22T00:15:53.183Z cycle 14: fixer no new safe fix to attempt
+2026-12-22T00:15:53.438Z gatekeeper: tests passed
+2026-12-22T00:15:54.042Z cycle 14: gatekeeper merge ALLOWED, human merges (tests pass, sonar gate OK)
+2026-12-22T00:15:54.044Z wait: 1192s until next cycle (waiting, not work)
+2026-12-22T00:35:46.174Z cycle 15: scanner starting
+2026-12-22T00:35:46.753Z cycle 15: scanner found 1 doc findings; sonar gate OK; open sonar issues 0
+2026-12-22T00:35:46.754Z cycle 15: finding marker:fixture/docs.md:7 TODO write the setup steps.
+2026-12-22T00:35:52.114Z scanner-model: Repository is healthy, pending setup steps documentation.
+2026-12-22T00:35:52.114Z cycle 15: fixer no new safe fix to attempt
+2026-12-22T00:35:52.230Z gatekeeper: tests passed
+2026-12-22T00:35:52.925Z cycle 15: gatekeeper merge ALLOWED, human merges (tests pass, sonar gate OK)
+2026-12-22T00:35:52.926Z wait: 1193s until next cycle (waiting, not work)
+2026-12-22T00:55:46.174Z cycle 16: scanner starting
+2026-12-22T00:55:46.716Z cycle 16: scanner found 1 doc findings; sonar gate OK; open sonar issues 0
+2026-12-22T00:55:46.716Z cycle 16: finding marker:fixture/docs.md:7 TODO write the setup steps.
+2026-12-22T00:55:56.340Z scanner-model: Sonar passes, setup TODO pending.
+2026-12-22T00:55:56.341Z cycle 16: fixer no new safe fix to attempt
+2026-12-22T00:55:56.437Z gatekeeper: tests passed
+2026-12-22T00:55:57.025Z cycle 16: gatekeeper merge ALLOWED, human merges (tests pass, sonar gate OK)
+2026-12-22T00:55:57.026Z wait: 1189s until next cycle (waiting, not work)
+2026-12-22T01:15:46.274Z cycle 17: scanner starting
+2026-12-22T01:15:46.822Z cycle 17: scanner found 1 doc findings; sonar gate OK; open sonar issues 0
+2026-12-22T01:15:46.822Z cycle 17: finding marker:fixture/docs.md:7 TODO write the setup steps.
+2026-12-22T01:15:52.766Z scanner-model: Repository health is good with a pending setup task.
+2026-12-22T01:15:52.767Z cycle 17: fixer no new safe fix to attempt
+2026-12-22T01:15:52.902Z gatekeeper: tests passed
+2026-12-22T01:15:53.924Z cycle 17: gatekeeper merge ALLOWED, human merges (tests pass, sonar gate OK)
+2026-12-22T01:15:53.925Z wait: 1192s until next cycle (waiting, not work)
+2026-12-22T01:35:46.346Z cycle 18: scanner starting
+2026-12-22T01:35:46.914Z cycle 18: scanner found 1 doc findings; sonar gate OK; open sonar issues 0
+2026-12-22T01:35:46.915Z cycle 18: finding marker:fixture/docs.md:7 TODO write the setup steps.
+2026-12-22T01:35:51.849Z scanner-model: One setup TODO remains, but the repo passes quality checks.
+2026-12-22T01:35:51.849Z cycle 18: fixer no new safe fix to attempt
+2026-12-22T01:35:51.929Z gatekeeper: tests passed
+2026-12-22T01:35:52.496Z cycle 18: gatekeeper merge ALLOWED, human merges (tests pass, sonar gate OK)
+2026-12-22T01:35:52.497Z wait: 1192s until next cycle (waiting, not work)
+2026-12-22T01:55:44.898Z finish: run night-20261221 cycles 18 report reports/morning-report.md

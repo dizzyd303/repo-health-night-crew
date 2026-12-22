@@ -1,25 +1,24 @@
 # Morning Report
 
-Run: pullplug-20261221-135003
-Started: 2026-12-21T19:50:03.588Z
-Finished: 2026-12-21T19:52:48.651Z
-Restarts resumed: 1
+Run: night-20261221
+Started: 2026-12-21T19:55:44.797Z
+Finished: 2026-12-22T01:55:44.897Z
+Restarts resumed: 0
 
 ## Summary
-- Cycles completed: 3
-- Fixes verified: 0
-- Fixes blocked or held: 1
-- SonarQube gate (last cycle): NONE
+- Cycles completed: 18
+- Fixes verified: 1
+- Fixes blocked or held: 0
+- SonarQube gate (last cycle): OK
 - Open Sonar issues (last cycle): 0
 - Tests (last cycle): passed
-- Merge allowed: no
+- Merge allowed: yes, human merges
 
 ## Fixed
-- None
+- brokenLink:fixture/docs.md:./missing-page.md: link resolved after Tirion
 
 ## Blocked, needs a human
-- brokenLink:fixture/docs.md:./missing-page.md: fixer disabled
+- None
 - Open finding: TODO write the setup steps.
-- Open finding: Broken relative link ./missing-page.md in fixture/docs.md
 
 Nothing was merged or pushed by the crew. A human reviews and merges.

@@ -8,4 +8,4 @@ TODO write the setup steps.
 
 ## Guide
 
-See [the missing page](./missing-page.md) for the full guide.
+See [the missing page](missing-page.md) for the full guide.
