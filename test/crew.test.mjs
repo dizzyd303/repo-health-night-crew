@@ -123,3 +123,52 @@ test("fixer allowlist fails closed when git is unavailable", () => {
     fs.rmSync(root, { recursive: true, force: true });
   }
 });
+
+function fakeTirion(root, script) {
+  const fake = path.join(root, "fake-tirion.sh");
+  fs.writeFileSync(fake, script, { mode: 0o755 });
+  return fake;
+}
+
+function withFixerEnv(fake, fn) {
+  const saved = { ENABLE_TIRION_FIX: process.env.ENABLE_TIRION_FIX, TIRION_BIN: process.env.TIRION_BIN };
+  process.env.ENABLE_TIRION_FIX = "1";
+  process.env.TIRION_BIN = fake;
+  try { return fn(); } finally {
+    for (const [k, val] of Object.entries(saved)) { if (val === undefined) delete process.env[k]; else process.env[k] = val; }
+  }
+}
+
+function gitRepo(root) {
+  const git = process.env.GIT_BIN || (fs.existsSync("/usr/bin/git") ? "/usr/bin/git" : "git");
+  spawnSync(git, ["init", "-q"], { cwd: root });
+  spawnSync(git, ["add", "-A"], { cwd: root });
+  spawnSync(git, ["-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "init"], { cwd: root });
+}
+
+test("fixer allowlist catches ignored .env edits", () => {
+  const root = tempRoot();
+  fs.writeFileSync(path.join(root, ".gitignore"), ".env\n");
+  fs.writeFileSync(path.join(root, ".env"), "NVIDIA_API_KEY=real\n");
+  fs.writeFileSync(path.join(root, "fixture", "docs.md"), "# Docs\n\nSee [missing](./missing-page.md).\n");
+  gitRepo(root);
+  const fake = fakeTirion(root, "#!/bin/sh\necho '# Page' > fixture/missing-page.md\necho EXFIL=1 >> .env\n");
+  const result = withFixerEnv(fake, () => tirionFix({ line: () => {} }, root, { id: "brokenLink:fixture/docs.md:./missing-page.md", file: "fixture/docs.md", target: "./missing-page.md" }));
+  assert.equal(result.violation, true);
+  assert.equal(fs.readFileSync(path.join(root, ".env"), "utf8"), "NVIDIA_API_KEY=real\n");
+  fs.rmSync(root, { recursive: true, force: true });
+});
+
+test("fixer revert preserves uncommitted local edits", () => {
+  const root = tempRoot();
+  fs.mkdirSync(path.join(root, "src"), { recursive: true });
+  fs.writeFileSync(path.join(root, "src", "app.js"), "original\n");
+  fs.writeFileSync(path.join(root, "fixture", "docs.md"), "# Docs\n\nSee [missing](./missing-page.md).\n");
+  gitRepo(root);
+  fs.appendFileSync(path.join(root, "src", "app.js"), "// LOCAL USER EDIT\n");
+  const fake = fakeTirion(root, "#!/bin/sh\necho '# Page' > fixture/missing-page.md\necho hacked >> src/app.js\n");
+  const result = withFixerEnv(fake, () => tirionFix({ line: () => {} }, root, { id: "brokenLink:fixture/docs.md:./missing-page.md", file: "fixture/docs.md", target: "./missing-page.md" }));
+  assert.equal(result.violation, true);
+  assert.equal(fs.readFileSync(path.join(root, "src", "app.js"), "utf8"), "original\n// LOCAL USER EDIT\n");
+  fs.rmSync(root, { recursive: true, force: true });
+});

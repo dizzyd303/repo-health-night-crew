@@ -1,9 +1,6 @@
 #!/usr/bin/env node
-// Repo Health Night Crew
-// Three seats, one process: Scanner finds work, Fixer hands one safe fix to
-// Tirion, Gatekeeper runs tests and reads the SonarQube gate. Deterministic
-// code does the work between sparse Omega model calls. Every completed step
-// checkpoints to disk, so a killed run resumes without repeating finished work.
+// Repo Health Night Crew: Scanner finds work, Fixer hands safe fixes to
+// Tirion, Gatekeeper checks tests and the Sonar gate before merge.
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
@@ -80,7 +77,7 @@ function walkMarkdown(dir) {
   return out;
 }
 
-// Scanner, deterministic part: broken relative links and TODO/FIXME markers.
+// Broken relative links and TODO/FIXME markers.
 export function scanDocs(root) {
   const issues = [];
   const targets = [path.join(root, "fixture"), path.join(root, "README.md")];
@@ -108,8 +105,7 @@ export function scanDocs(root) {
 }
 
 async function sonarFetch(pathname) {
-  // Public project reads work without auth. An analysis-only token sent as
-  // Basic auth gets 401 on read endpoints, so try public first, then token.
+  // Analysis-only tokens 401 on read endpoints, so try public first.
   const token = process.env.SONAR_TOKEN;
   const attempts = [null, token].filter((t, i) => i === 0 || t);
   let lastError = "Sonar fetch failed";
@@ -140,8 +136,7 @@ export async function sonarStatus() {
   };
 }
 
-// Scanner seat, model part: one sparse Omega call per cycle to classify the
-// batch. Failure is logged and never blocks the deterministic checks.
+// One Omega call per cycle. Failure never blocks the checks.
 async function omegaClassify(log, issues, sonar) {
   if (process.env.SKIP_MODEL === "1") { log.line("scanner-model: skipped by SKIP_MODEL=1"); return null; }
   if (!process.env.NVIDIA_API_KEY) { log.line("scanner-model: NVIDIA_API_KEY not set, skipping model call"); return null; }
@@ -161,8 +156,7 @@ async function omegaClassify(log, issues, sonar) {
   }
 }
 
-// Fixer seat: hand one safe docs/link fix to Tirion headless, then verify by
-// rescanning. Never edits source logic, never pushes.
+// Hand one docs fix to Tirion, verify by rescanning, revert anything else.
 export function tirionFix(log, root, issue) {
   if (process.env.ENABLE_TIRION_FIX !== "1") {
     log.line("fixer: ENABLE_TIRION_FIX not set to 1, fix held for human");
@@ -361,6 +355,11 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   if (args.reportOnly) {
     const state = loadCheckpoint(ROOT);
     if (!state) { console.error("No checkpoint found. Run npm run night first."); process.exit(1); }
+    if (args.clearViolation) {
+      state.allowlistViolation = false;
+      saveCheckpoint(ROOT, state);
+      console.log("Allowlist violation cleared by human.");
+    }
     console.log(buildReport(state));
     writeReport(ROOT, state);
   } else {
