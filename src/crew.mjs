@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Repo Health Night Crew: Scanner finds work, Fixer hands safe fixes to
+// Repo Health Night Crew, by Daniel Young (spyda573), D. Young & Co.
+// Scanner finds work, Fixer hands safe fixes to
 // Tirion, Gatekeeper checks tests and the Sonar gate before merge.
 import fs from "node:fs";
 import path from "node:path";
@@ -279,6 +280,10 @@ export async function nightRun(args, root = ROOT) {
   const log = new RunLog(root, runId);
   let state = loadCheckpoint(root, log);
   if (state && state.runId === runId && !state.finishedAt) {
+    if (args.clearViolation && state.allowlistViolation) {
+      state.allowlistViolation = false;
+      log.line("resume: allowlist violation cleared by human");
+    }
     state.restartsResumed = (state.restartsResumed || 0) + 1;
     log.line(`resume: run ${runId} restart ${state.restartsResumed}, completed steps kept: ${Object.keys(state.completedSteps).length}`);
   } else {
@@ -356,9 +361,13 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     const state = loadCheckpoint(ROOT);
     if (!state) { console.error("No checkpoint found. Run npm run night first."); process.exit(1); }
     if (args.clearViolation) {
-      state.allowlistViolation = false;
-      saveCheckpoint(ROOT, state);
-      console.log("Allowlist violation cleared by human.");
+      if (state.allowlistViolation) {
+        state.allowlistViolation = false;
+        saveCheckpoint(ROOT, state);
+        console.log("Allowlist violation cleared by human.");
+      } else {
+        console.log("No allowlist violation latched, nothing to clear.");
+      }
     }
     console.log(buildReport(state));
     writeReport(ROOT, state);

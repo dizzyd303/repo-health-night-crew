@@ -4,7 +4,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
-import { scanDocs, loadCheckpoint, saveCheckpoint, buildReport, parseArgs, tirionFix } from "../src/crew.mjs";
+import { scanDocs, loadCheckpoint, saveCheckpoint, buildReport, parseArgs, tirionFix, nightRun } from "../src/crew.mjs";
 
 function tempRoot() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "night-crew-"));
@@ -171,4 +171,24 @@ test("fixer revert preserves uncommitted local edits", () => {
   assert.equal(result.violation, true);
   assert.equal(fs.readFileSync(path.join(root, "src", "app.js"), "utf8"), "original\n// LOCAL USER EDIT\n");
   fs.rmSync(root, { recursive: true, force: true });
+});
+
+test("nightRun latch carries across runs and clears on resume flag", async () => {
+  const root = tempRoot();
+  fs.mkdirSync(path.join(root, "test"), { recursive: true });
+  fs.writeFileSync(path.join(root, "test", "crew.test.mjs"), "import test from \"node:test\";\ntest(\"ok\", () => {});\n");
+  const saved = { SKIP_MODEL: process.env.SKIP_MODEL, SONAR_HOST: process.env.SONAR_HOST };
+  process.env.SKIP_MODEL = "1";
+  try {
+    saveCheckpoint(root, { runId: "old-run", startedAt: "t0", finishedAt: "t1", restartsResumed: 0, completedSteps: {}, cycles: [], fixes: [], allowlistViolation: true });
+    const latched = await nightRun({ durationMinutes: 0.01, cycleMinutes: 0.01, runId: "new-run", clearViolation: false }, root);
+    assert.equal(latched.allowlistViolation, true);
+    latched.finishedAt = null;
+    saveCheckpoint(root, latched);
+    const cleared = await nightRun({ durationMinutes: 0.01, cycleMinutes: 0.01, runId: "new-run", clearViolation: true }, root);
+    assert.equal(cleared.allowlistViolation, false);
+  } finally {
+    for (const [k, val] of Object.entries(saved)) { if (val === undefined) delete process.env[k]; else process.env[k] = val; }
+    fs.rmSync(root, { recursive: true, force: true });
+  }
 });
