@@ -1,14 +1,14 @@
 # Morning Report
 
-Run: run5-20261222
-Started: 2026-12-22T23:15:19.415Z
-Finished: 2026-12-23T05:16:06.839Z
+Run: pullplug-20261223-062106
+Started: 2026-12-23T12:21:06.713Z
+Finished: 2026-12-23T12:23:14.788Z
 Restarts resumed: 1
 
 ## Summary
-- Cycles completed: 19
-- Fixes verified: 7
-- Fixes blocked or held: 1
+- Cycles completed: 2
+- Fixes verified: 1
+- Fixes blocked or held: 0
 - SonarQube gate (last cycle): OK
 - Open Sonar issues (last cycle): 0
 - Tests (last cycle): passed
@@ -16,16 +16,10 @@ Restarts resumed: 1
 - Allowlist violation this run: no
 
 ## Fixed
-- brokenLink:fixture/queue4/quebec.md:./quebec-page.md: link resolved after Tirion
-- brokenLink:fixture/queue4/romeo.md:./romeo-page.md: link resolved after Tirion
-- brokenLink:fixture/queue4/tango.md:./tango-page.md: link resolved after Tirion, verification contract passed
-- brokenLink:fixture/queue4/uniform.md:./uniform-page.md: link resolved after Tirion, verification contract passed
-- brokenLink:fixture/queue4/victor.md:./victor-page.md: link resolved after Tirion, verification contract passed
-- brokenLink:fixture/queue4/whiskey.md:./whiskey-page.md: link resolved after Tirion, verification contract passed
-- brokenLink:fixture/queue4/xray.md:./xray-page.md: link resolved after Tirion, verification contract passed
+- brokenLink:fixture/demo.md:./demo-page.md: link resolved after Tirion, verification contract passed
 
 ## Blocked, needs a human
-- brokenLink:fixture/queue4/sierra.md:./sierra-page.md: touched outside fixture allowlist, reverted: README.md, src/crew.mjs, test/crew.test.mjs, memory:summary
+- Open finding: TODO write the demo section.
 - Open finding: TODO write the setup steps.
 - Open finding: TODO write the agents section.
 - Open finding: TODO write the checkpoint section.
