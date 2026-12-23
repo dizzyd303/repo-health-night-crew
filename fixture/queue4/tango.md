@@ -2,4 +2,4 @@
 
 TODO write the tango section.
 
-See [the tango page](./tango-page.md).
+See [the tango page](tango-page.md).
